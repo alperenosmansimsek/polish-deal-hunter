@@ -5,7 +5,7 @@ compatibility_date = "2025-06-01"
 # npx wrangler kv namespace create STATE   -> çıkan id'yi buraya yapıştır
 [[kv_namespaces]]
 binding = "STATE"
-id = "KV_NAMESPACE_ID"
+id = "94ff56cbc87345a698a0a59256ec82bf"
 
 [vars]
 GITHUB_REPO = "alperenosmansimsek/polish-deal-hunter"   # abonelik dosyalarının yazılacağı repo
