@@ -8,7 +8,7 @@ binding = "STATE"
 id = "KV_NAMESPACE_ID"
 
 [vars]
-GITHUB_REPO = "KULLANICI_ADIN/polish-deal-hunter"   # abonelik dosyalarının yazılacağı repo
+GITHUB_REPO = "alperenosmansimsek/polish-deal-hunter"   # abonelik dosyalarının yazılacağı repo
 GITHUB_BRANCH = "main"
 ALLOWED_CHAT_IDS = ""                              # örn "-1001234567890": bot sadece bu grupta çalışır (boş = her yerde)
 
