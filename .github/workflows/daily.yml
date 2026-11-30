@@ -1,0 +1,75 @@
+name: daily-scan
+
+on:
+  schedule:
+    - cron: "0 7 * * *"    # 08:00 Varşova (kışın), 09:00 (yazın)
+    - cron: "0 17 * * *"   # 18:00 Varşova (kışın), 19:00 (yazın)
+  workflow_dispatch:       # Telegram botu yeni kanal açınca / "/tara" yazınca bunu tetikler
+    inputs:
+      sub:
+        description: "Sadece bu takip (chat_id:topic_id). Boş = hepsi"
+        required: false
+        default: ""
+
+permissions:
+  contents: write          # "gönderildi" geçmişini state dalına yazmak için
+
+concurrency:
+  group: dealhunter-scan   # iki tarama aynı anda çalışıp geçmişi ezmesin
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Önceki durumu al (gönderilmiş ürünler, bulunan arama adresleri)
+        run: |
+          mkdir -p data
+          if git fetch --quiet --depth=1 origin state; then
+            git show FETCH_HEAD:dealhunter.db > data/dealhunter.db
+            echo "durum yüklendi: $(du -h data/dealhunter.db | cut -f1)"
+          else
+            echo "ilk çalışma: durum dalı yok"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Kurulum
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get install -y -qq xvfb > /dev/null
+          google-chrome --version
+
+      - name: Tara ve Telegram'a gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          PYTHONUTF8: "1"
+          SUB: ${{ inputs.sub }}
+        run: xvfb-run -a python -m dealhunter ci --sub "$SUB"
+
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          [ -f data/dealhunter.db ] || exit 0
+          cd "$RUNNER_TEMP" && rm -rf st && mkdir st && cd st
+          git init -q && cp "$GITHUB_WORKSPACE/data/dealhunter.db" .
+          git add dealhunter.db
+          git -c user.name=dealhunter -c user.email=dealhunter@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:state
+
+      - name: Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ github.run_id }}
+          path: |
+            data/logs/
+            data/outbox/
+          retention-days: 7
+          if-no-files-found: ignore

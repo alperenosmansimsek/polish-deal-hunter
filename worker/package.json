@@ -1,0 +1,13 @@
+{
+  "name": "dealhunter-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "deploy": "wrangler deploy",
+    "webhook": "node set-webhook.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.20.0"
+  }
+}

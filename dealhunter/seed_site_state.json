@@ -1,0 +1,1493 @@
+[
+ {
+  "domain": "50style.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "51015kids.eu",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "8a.pl",
+  "mode": "http",
+  "search_template": "https://8a.pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "abfoto.pl",
+  "mode": "http",
+  "search_template": "https://abfoto.pl/pl_PL/searchquery/{q}/1/phot/5?url={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "aboutyou.pl",
+  "mode": "browser",
+  "search_template": "https://www.aboutyou.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "abra-meble.pl",
+  "mode": "http",
+  "search_template": "https://www.abra-meble.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "adrenaline.pl",
+  "mode": "http",
+  "search_template": "https://adrenaline.pl/search.php?text={q}",
+  "last_error": "404; 404; 404",
+  "discover_failed_at": null
+ },
+ {
+  "domain": "agatamemeble.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.agatamemeble.pl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "agdhome.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "aleplanszowki.pl",
+  "mode": "http",
+  "search_template": "https://aleplanszowki.pl/search?search_query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "alsen.pl",
+  "mode": "http",
+  "search_template": "https://www.alsen.pl/s?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "apteka-melissa.pl",
+  "mode": "browser",
+  "search_template": "https://melisa.pl/szukaj/?s={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "aptekawsieci.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "arena.pl",
+  "mode": "http",
+  "search_template": "https://arena.pl/listing?search={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "aros.pl",
+  "mode": "http",
+  "search_template": "https://www.aros.pl/wyszukiwarka?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "auchan.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "avans.pl",
+  "mode": "http",
+  "search_template": "https://avans.pl/search?query%5Bmenu_item%5D=&query%5Bquerystring%5D={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "babyland.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=404 blocked=False",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "badura.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "bartek.com.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "basketzone.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "beliani.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "bershka.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "biedronka.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "biesiadowo.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "bitcomputer.pl",
+  "mode": "http",
+  "search_template": "https://bitcomputer.pl/pl_PL/searchquery/{q}/1/phot/5?url={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "bonito.pl",
+  "mode": "browser",
+  "search_template": "https://bonito.pl/szukaj/?ordering=0&szukaj={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "bonprix.pl",
+  "mode": "http",
+  "search_template": "https://www.bonprix.pl/search/{q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "born2be.pl",
+  "mode": "http",
+  "search_template": "https://born2be.pl/kobiety?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "botland.com.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "breuninger.com/pl",
+  "mode": "http",
+  "search_template": "https://www.breuninger.com/pl/szukaj/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "bricodopot.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.bricodopot.pl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "bricoman.pl",
+  "mode": "http",
+  "search_template": "https://www.bricoman.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "bricomarche.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "bron.pl",
+  "mode": "http",
+  "search_template": "https://www.bron.pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "brw.pl",
+  "mode": "http",
+  "search_template": "https://www.brw.pl/wyszukiwarka-zaawansowana/?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "butyk.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (28) Failed to connect to www.butyk.pl:443 after 21093 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "bytom.com.pl",
+  "mode": "http",
+  "search_template": "https://www.bytom.com.pl/search?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "camon.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "campingshop.pl",
+  "mode": "http",
+  "search_template": "https://www.campingshop.pl/szukaj?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "carrefour.pl",
+  "mode": "http",
+  "search_template": "https://www.carrefour.pl/szukaj?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "castorama.pl",
+  "mode": "http",
+  "search_template": "https://www.castorama.pl/search?term={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "cefarm24.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "cellbes.pl",
+  "mode": "browser",
+  "search_template": "https://www.cellbes.pl/search?term={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "chmielna20.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=522 blocked=False",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "coccodrillo.eu",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "cocolita.pl",
+  "mode": "browser",
+  "search_template": "https://www.cocolita.pl/s?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "columbiasportswear.pl",
+  "mode": "http",
+  "search_template": "https://www.columbiasportswear.pl/pl_PL/search?lang=pl_PL&searchMethod=manualSearch&q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "conrad.pl",
+  "mode": "http",
+  "search_template": "https://www.conrad.pl/?s={q}&post_type=product",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "cropp.com",
+  "mode": "browser",
+  "search_template": "https://www.cropp.com/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "cyfrowe.pl",
+  "mode": "http",
+  "search_template": "https://www.cyfrowe.pl/szukaj.php?parameters[box][query]={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "czasnabuty.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "czytam.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "damizabawki.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.damizabawki.pl'. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "deichmann.com/pl-pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "digital24.pl",
+  "mode": "http",
+  "search_template": "https://digital24.pl/szukaj?search_query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "distance.pl",
+  "mode": "http",
+  "search_template": "https://www.distance.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "dodomku.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "douglas.pl",
+  "mode": "http",
+  "search_template": "https://www.douglas.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "doz.pl",
+  "mode": "http",
+  "search_template": "https://www.doz.pl/szukaj?search={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "duka.com/pl",
+  "mode": "http",
+  "search_template": "https://duka.com/pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "dynafit.com/pl-pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=404 blocked=False",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "e-glamour.pl",
+  "mode": "http",
+  "search_template": "https://www.e-glamour.pl/wyszukiwanie/?search={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "e-horyzont.pl",
+  "mode": "http",
+  "search_template": "https://www.e-horyzont.pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "e-militaria.pl",
+  "mode": "http",
+  "search_template": "https://e-militaria.pl/module/iqitsearch/searchiqit?s={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "ekobieca.pl",
+  "mode": "http",
+  "search_template": "https://www.ekobieca.pl/search.php?text={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "electro.pl",
+  "mode": "http",
+  "search_template": "https://electro.pl/search?query%5Bmenu_item%5D=&query%5Bquerystring%5D={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "emarket.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (35) TLS connect error: error:10000438:SSL routines:OPENSSL_internal:TLSV1_ALERT_INTERNAL_ERROR. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "empik.com",
+  "mode": "http",
+  "search_template": "https://www.empik.com/szukaj/produkt?q={q}&qtype=basicForm&from=googlesearchbox",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "endo.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "eobuwie.com.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "erli.pl",
+  "mode": "http",
+  "search_template": "https://erli.pl/kategoria?phrase={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "euro.com.pl",
+  "mode": "http",
+  "search_template": "www.euro.com.pl/search.bhtml?from=gssb&keyword={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "euroagd.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (35) TLS connect error: error:10000438:SSL routines:OPENSSL_internal:TLSV1_ALERT_INTERNAL_ERROR. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "ezebra.pl",
+  "mode": "browser",
+  "search_template": "https://www.ezebra.pl/search.php?text={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "footlocker.pl",
+  "mode": "http",
+  "search_template": "https://www.footlocker.pl/search?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "forte.com.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "fotojoker.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "fotoplus.pl",
+  "mode": "http",
+  "search_template": "https://fotoplus.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "foxkomputer.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "frisco.pl",
+  "mode": "browser",
+  "search_template": "https://www.frisco.pl/q,{q}/stn,searchResults",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "futbolfactory.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.futbolfactory.pl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "gandalf.com.pl",
+  "mode": "http",
+  "search_template": "https://www.gandalf.com.pl/Szukaj/q-{q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "gemini.pl",
+  "mode": "browser",
+  "search_template": "https://www.gemini.pl/szukaj?from=sitelinkssearchbox&query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "gog.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "gomez.pl",
+  "mode": "browser",
+  "search_template": "https://gomez.pl/pl/search2/index?gender%5B%5D=3&q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "gram.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "gry-online.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "gryplanszowe.pl",
+  "mode": "http",
+  "search_template": "https://gryplanszowe.pl/search.php?text={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "guitarcenter.pl",
+  "mode": "http",
+  "search_template": "https://guitarcenter.pl/catalog/advanced_search_result.php?keywords={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "h-m.com/pl_pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (7) Failed to connect to www.h-m.com:443 after 2854 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "halfprice.eu",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "hardpc.pl",
+  "mode": "http",
+  "search_template": "https://sklep.hard-pc.pl/index.php?d=szukaj&szukaj={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "hebe.pl",
+  "mode": "browser",
+  "search_template": "https://www.hebe.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "hellyhansen.com/pl_pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=403 blocked=True",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "hm.com/pl_pl/home",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "home-you.com",
+  "mode": "http",
+  "search_template": "https://home-you.com/pl/s?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "housebrand.com",
+  "mode": "browser",
+  "search_template": "https://www.housebrand.com/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "hulahop.pl",
+  "mode": "http",
+  "search_template": "https://www.morele.net/wyszukiwarka/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "ikea.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "iperfumy.pl",
+  "mode": "http",
+  "search_template": "https://www.iperfumy.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "jack-wolfskin.pl",
+  "mode": "browser",
+  "search_template": "https://www.jack-wolfskin.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "jula.pl",
+  "mode": "http",
+  "search_template": "https://www.jula.pl/search?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "jysk.pl",
+  "mode": "browser",
+  "search_template": "https://jysk.pl/search?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "kamami.pl",
+  "mode": "http",
+  "search_template": "https://kamami.pl/szukaj?search_query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "kazar.com",
+  "mode": "http",
+  "search_template": "https://kazar.com/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "klocki.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.klocki.pl (DNS server returned general failure). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "komputronik.pl",
+  "mode": "http",
+  "search_template": "https://www.komputronik.pl/szukaj?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "krakvet.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "kupiec.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "ladymakeup.pl",
+  "mode": "http",
+  "search_template": "https://www.ladymakeup.pl/sklep/wyszukaj.html?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "lancerto.com",
+  "mode": "http",
+  "search_template": "https://www.lancerto.com/pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "leclerc.com.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (28) Operation timed out after 26914 milliseconds with 16401 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "leroymerlin.pl",
+  "mode": "http",
+  "search_template": "https://www.leroymerlin.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "majster.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "makeup.pl",
+  "mode": "http",
+  "search_template": "https://www.makeup.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "makro.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "mammut.com/pl/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "mango.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "martessport.com.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "massimo-dutti.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "maxelektro.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "meble-bodzio.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.meble-bodzio.pl (DNS server returned general failure). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "meble-wojcik.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.meble-wojcik.pl'. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "meblik.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "mediamarkt.pl",
+  "mode": "http",
+  "search_template": "https://mediamarkt.pl/pl/search.html?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "merkuryforum.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.merkuryforum.pl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "militaria.pl",
+  "mode": "http",
+  "search_template": "https://militaria.pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "mintishop.pl",
+  "mode": "http",
+  "search_template": "https://mintishop.pl/search.php?text={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "modivo.pl",
+  "mode": "http",
+  "search_template": "https://modivo.pl/s/{q}?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "mohito.com",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "morele.net",
+  "mode": "http",
+  "search_template": "https://www.morele.net/wyszukiwarka/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "musicstore.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "muve.pl",
+  "mode": "browser",
+  "search_template": "https://www.muve.pl/?s={q}&post_type=product",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "mycenter.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (7) Failed to connect to www.mycenter.pl:443 after 2238 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "narzedzia.pl",
+  "mode": "http",
+  "search_template": "https://www.narzedzia.pl/produkty/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "neonet.pl",
+  "mode": "http",
+  "search_template": "https://www.neonet.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "net-s.pl",
+  "mode": "browser",
+  "search_template": "https://www.net-s.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "nokaut.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "notino.pl",
+  "mode": "http",
+  "search_template": "https://www.notino.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "nowafarmacja.pl",
+  "mode": "http",
+  "search_template": "https://www.nowafarmacja.pl/s?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "obi.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "oleole.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "pantofelek24.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "patiimaks.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "peek-cloppenburg.pl",
+  "mode": "http",
+  "search_template": "https://www.peek-cloppenburg.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "perfumesco.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.perfumesco.pl (DNS server returned answer with no data). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "planszomania.pl",
+  "mode": "http",
+  "search_template": "https://www.planszomania.pl/index.php?search_name={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "polarport.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.polarport.pl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "polomarket.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "praktikera.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.praktikera.pl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "proline.pl",
+  "mode": "http",
+  "search_template": "https://proline.pl/wyszukaj?searchString={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "proshop.pl",
+  "mode": "http",
+  "search_template": "https://www.proshop.pl/?s={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "prymula.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (6) Could not resolve host: www.prymula.pl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "pullandbear.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "r-gol.com",
+  "mode": "http",
+  "search_template": "https://www.r-gol.com/search?phrase={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "rebel.pl",
+  "mode": "browser",
+  "search_template": "https://www.rebel.pl/site/search?redirectToOnlyHit=1&phrase={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "redcoon.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=522 blocked=False",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "regatta.pl",
+  "mode": "browser",
+  "search_template": "https://www.regatta.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "renee.pl",
+  "mode": "http",
+  "search_template": "https://www.renee.pl/kobiety?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "reserved.com",
+  "mode": "browser",
+  "search_template": "https://www.reserved.com/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "riff.net.pl",
+  "mode": "browser",
+  "search_template": "https://riff.net.pl/szukaj?controller=search&s={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "rnr.pl",
+  "mode": "http",
+  "search_template": "https://rnr.pl/search.php?text={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "rossmann.pl",
+  "mode": "http",
+  "search_template": "https://www.rossmann.pl/produkty?Search={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "rotopino.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "royalpoint.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "runcolors.pl",
+  "mode": "http",
+  "search_template": "https://runcolors.pl/search.php?text={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "rylko.com",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "salomon.com/pl-pl",
+  "mode": "http",
+  "search_template": "https://www.salomon.com/pl-pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "selgros.pl",
+  "mode": "browser",
+  "search_template": "https://www.selgros.pl/search?text={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "selsey.pl",
+  "mode": "http",
+  "search_template": "https://selsey.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "sephora.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "sferis.pl",
+  "mode": "http",
+  "search_template": "https://www.sferis.pl/wyszukaj?s={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "signal.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "sinsay.com",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "sizeer.com",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "skalnik.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "skapiec.pl",
+  "mode": "http",
+  "search_template": "https://www.skapiec.pl/szukaj?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "skene.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "skiteam.pl",
+  "mode": "browser",
+  "search_template": "https://skiteam.pl/index.php?controller=productsearch&fc=module&module=leoproductsearch&controller=productsearch&txt_not_found=Nie+znaleziono+produkt%C3%B3w&search_query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "sklepbiegacza.pl",
+  "mode": "http",
+  "search_template": "https://sklepbiegacza.pl/products/{q}/keyword={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "smyk.com",
+  "mode": "http",
+  "search_template": "https://www.smyk.com/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "snipes.pl",
+  "mode": "http",
+  "search_template": "https://www.snipes.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "specshop.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "sportano.pl",
+  "mode": "http",
+  "search_template": "https://sportano.pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "sportjam.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (28) Failed to connect to www.sportjam.pl:443 after 21079 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "stokrotka.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "stradivarius.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "superpharm.pl",
+  "mode": "browser",
+  "search_template": "https://www.superpharm.pl/catalogsearch/result/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "supersound.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "suzana.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "swiatksiazki.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "tagomago.pl",
+  "mode": "http",
+  "search_template": "https://tagomago.pl/search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "taniaksiazka.pl",
+  "mode": "http",
+  "search_template": "https://www.taniaksiazka.pl/Search?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "techplanet.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "tkmaxx.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "tobi.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "homepage failed: status=0 blocked=False Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.tobi.pl'. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "ubierzsie.com",
+  "mode": "browser",
+  "search_template": "https://ubierzsie.com/search?type=product%2Carticle%2Cpage&options%5Bprefix%5D=last&q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "van-graaf.com/pl",
+  "mode": "http",
+  "search_template": "https://www.vangraaf.com/pl/search/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "vidaxl.pl",
+  "mode": "http",
+  "search_template": "https://www.vidaxl.pl/catalogsearch/result?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "vistula.pl",
+  "mode": "http",
+  "search_template": "https://www.vistula.pl/search?query={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "vitkac.com",
+  "mode": "http",
+  "search_template": "https://www.vitkac.com/pl/sklep/kobiety?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "vobis.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "vox.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "wapteka.pl",
+  "mode": "browser",
+  "search_template": "https://www.wapteka.pl/szukaj/?s={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "warsawsneakerstore.com",
+  "mode": "http",
+  "search_template": "https://warsawsneakerstore.com/products/{q}/keyword={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "westwing.pl",
+  "mode": "http",
+  "search_template": "https://www.westwing.pl/all-products/?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "wojas.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "wolczanka.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "zadowolenie.pl",
+  "mode": "http",
+  "search_template": "https://www.zadowolenie.pl/s?q={q}",
+  "last_error": null,
+  "discover_failed_at": null
+ },
+ {
+  "domain": "zalando-lounge.pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "zara.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ },
+ {
+  "domain": "zarahome.com/pl",
+  "mode": null,
+  "search_template": null,
+  "last_error": "no working search found (14 tried)",
+  "discover_failed_at": "2026-11-30T18:22:05"
+ }
+]

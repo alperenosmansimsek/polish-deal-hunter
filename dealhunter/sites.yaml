@@ -1,0 +1,237 @@
+# Shops to scan. Fields:
+#   domain  - host (+ optional path prefix for multi-country sites)
+#   cats    - site groups; a subscription only scans groups relevant to its keyword (+ marketplace)
+#   search  - optional search URL template ({q}=url-encoded query, {q_dash}=words-joined-by-dashes, {q_raw}=%20-encoded).
+#             When missing it is auto-discovered and cached in the database.
+#   brand   - set for single-brand stores: skipped when the subscription wants other brands
+#   mode    - optional: http | browser (forces fetch mode)
+#   enabled - optional: false to skip
+sites:
+  - {domain: allegro.pl, cats: [marketplace], search: "https://allegro.pl/listing?string={q}"}
+  - {domain: amazon.pl, cats: [marketplace], search: "https://www.amazon.pl/s?k={q}"}
+  - {domain: erli.pl, cats: [marketplace]}
+  - {domain: olx.pl, cats: [marketplace], search: "https://www.olx.pl/oferty/q-{q_dash}/"}
+  - {domain: ceneo.pl, cats: [marketplace], search: "https://www.ceneo.pl/;szukaj-{q}"}
+  - {domain: skapiec.pl, cats: [marketplace]}
+  - {domain: nokaut.pl, cats: [marketplace]}
+  - {domain: kupiec.pl, cats: [marketplace]}
+  - {domain: arena.pl, cats: [marketplace]}
+  - {domain: vinted.pl, cats: [fashion, kids], search: "https://www.vinted.pl/catalog?search_text={q}"}
+  - {domain: empik.com, cats: [books_hobby, electronics, kids]}
+  - {domain: decathlon.pl, cats: [sport], search: "https://www.decathlon.pl/search?Ntt={q}"}
+  - {domain: intersport.pl, cats: [sport], search: "https://www.intersport.pl/search?q={q}"}
+  - {domain: sportano.pl, cats: [sport]}
+  - {domain: 8a.pl, cats: [sport]}
+  - {domain: skiteam.pl, cats: [sport]}
+  - {domain: e-horyzont.pl, cats: [sport]}
+  - {domain: polarport.pl, cats: [sport], enabled: false}
+  - {domain: skalnik.pl, cats: [sport]}
+  - {domain: sizeer.com, cats: [sport, fashion]}
+  - {domain: snipes.pl, cats: [sport, fashion]}
+  - {domain: footlocker.pl, cats: [sport, fashion]}
+  - {domain: chmielna20.pl, cats: [sport], enabled: false}
+  - {domain: warsawsneakerstore.com, cats: [sport]}
+  - {domain: sklepbiegacza.pl, cats: [sport]}
+  - {domain: runcolors.pl, cats: [sport]}
+  - {domain: r-gol.com, cats: [sport]}
+  - {domain: futbolfactory.pl, cats: [sport], enabled: false}
+  - {domain: sportjam.pl, cats: [sport], enabled: false}
+  - {domain: adrenaline.pl, cats: [sport]}
+  - {domain: basketzone.pl, cats: [sport]}
+  - {domain: distance.pl, cats: [sport]}
+  - {domain: 50style.pl, cats: [sport]}
+  - {domain: martessport.com.pl, cats: [sport]}
+  - {domain: regatta.pl, cats: [sport, fashion], brand: "Regatta"}
+  - {domain: jack-wolfskin.pl, cats: [sport, fashion], brand: "Jack Wolfskin"}
+  - {domain: columbiasportswear.pl, cats: [sport, fashion], brand: "Columbia"}
+  - {domain: hellyhansen.com/pl_pl, cats: [sport, fashion], brand: "Helly Hansen"}
+  - {domain: salomon.com/pl-pl, cats: [sport], brand: "Salomon"}
+  - {domain: thenorthface.pl, cats: [sport, fashion], brand: "The North Face", search: "https://www.thenorthface.pl/search?q={q}"}
+  - {domain: mammut.com/pl/pl, cats: [sport], brand: "Mammut"}
+  - {domain: dynafit.com/pl-pl, cats: [sport], brand: "Dynafit", enabled: false}
+  - {domain: campingshop.pl, cats: [sport]}
+  - {domain: militaria.pl, cats: [sport]}
+  - {domain: specshop.pl, cats: [sport]}
+  - {domain: bron.pl, cats: [sport]}
+  - {domain: e-militaria.pl, cats: [sport]}
+  - {domain: eobuwie.com.pl, cats: [sport, fashion]}
+  - {domain: zalando.pl, cats: [fashion, sport, kids], search: "https://www.zalando.pl/katalog/?q={q}"}
+  - {domain: zalando-lounge.pl, cats: [fashion, sport]}
+  - {domain: modivo.pl, cats: [fashion, sport]}
+  - {domain: answear.com, cats: [fashion, sport], search: ["https://answear.com/k/on?q={q}", "https://answear.com/k/ona?q={q}"]}
+  - {domain: aboutyou.pl, cats: [fashion, sport]}
+  - {domain: halfprice.eu, cats: [fashion, sport]}
+  - {domain: ccc.eu/pl, cats: [fashion, sport, kids], search: "https://ccc.eu/pl/search?q={q}"}
+  - {domain: deichmann.com/pl-pl, cats: [fashion, sport, kids]}
+  - {domain: wojas.pl, cats: [fashion], brand: "Wojas"}
+  - {domain: rylko.com, cats: [fashion], brand: "Ryłko"}
+  - {domain: kazar.com, cats: [fashion], brand: "Kazar"}
+  - {domain: badura.pl, cats: [fashion], brand: "Badura", enabled: false}
+  - {domain: reserved.com, cats: [fashion], brand: "Reserved"}
+  - {domain: cropp.com, cats: [fashion], brand: "Cropp"}
+  - {domain: housebrand.com, cats: [fashion], brand: "House"}
+  - {domain: mohito.com, cats: [fashion], brand: "Mohito", search: "https://www.mohito.com/pl/pl/catalogsearch/result/?q={q}", mode: browser}
+  - {domain: sinsay.com, cats: [fashion], brand: "Sinsay", search: "https://www.sinsay.com/pl/pl/catalogsearch/result/?q={q}", mode: browser}
+  - {domain: h-m.com/pl_pl, cats: [fashion, kids], brand: "H&M", enabled: false}
+  - {domain: zara.com/pl, cats: [fashion], brand: "Zara", search: "https://www.zara.com/pl/pl/search?searchTerm={q}"}
+  - {domain: pullandbear.com/pl, cats: [fashion], brand: "Pull&Bear"}
+  - {domain: bershka.com/pl, cats: [fashion], brand: "Bershka", search: "https://www.bershka.com/pl/q/{q}"}
+  - {domain: stradivarius.com/pl, cats: [fashion], brand: "Stradivarius"}
+  - {domain: mango.com/pl, cats: [fashion], brand: "Mango", search: ["https://shop.mango.com/pl/pl/search/kobieta?q={q}", "https://shop.mango.com/pl/pl/search/mezczyzna?q={q}"], mode: browser}
+  - {domain: massimo-dutti.com/pl, cats: [fashion], brand: "Massimo Dutti", search: "https://www.massimodutti.com/pl/search?term={q}", mode: browser}
+  - {domain: peek-cloppenburg.pl, cats: [fashion]}
+  - {domain: van-graaf.com/pl, cats: [fashion]}
+  - {domain: tkmaxx.pl, cats: [fashion, sport, home]}
+  - {domain: breuninger.com/pl, cats: [fashion]}
+  - {domain: vitkac.com, cats: [fashion]}
+  - {domain: gomez.pl, cats: [fashion]}
+  - {domain: ubierzsie.com, cats: [fashion]}
+  - {domain: royalpoint.pl, cats: [fashion]}
+  - {domain: lancerto.com, cats: [fashion], brand: "Lancerto"}
+  - {domain: vistula.pl, cats: [fashion], brand: "Vistula"}
+  - {domain: wolczanka.pl, cats: [fashion], brand: "Wólczanka"}
+  - {domain: bytom.com.pl, cats: [fashion], brand: "Bytom"}
+  - {domain: prymula.pl, cats: [fashion], enabled: false}
+  - {domain: butyk.pl, cats: [fashion], enabled: false}
+  - {domain: suzana.pl, cats: [fashion]}
+  - {domain: czasnabuty.pl, cats: [fashion]}
+  - {domain: pantofelek24.pl, cats: [fashion]}
+  - {domain: born2be.pl, cats: [fashion], brand: "Born2be"}
+  - {domain: renee.pl, cats: [fashion]}
+  - {domain: bonprix.pl, cats: [fashion, home]}
+  - {domain: cellbes.pl, cats: [fashion]}
+  - {domain: mediaexpert.pl, cats: [electronics], search: "https://www.mediaexpert.pl/search?query%5Bmenu_item%5D=&query%5Bquerystring%5D={q}"}
+  - {domain: euro.com.pl, cats: [electronics]}
+  - {domain: mediamarkt.pl, cats: [electronics]}
+  - {domain: x-kom.pl, cats: [electronics], search: "https://www.x-kom.pl/szukaj?q={q}"}
+  - {domain: morele.net, cats: [electronics]}
+  - {domain: komputronik.pl, cats: [electronics]}
+  - {domain: proshop.pl, cats: [electronics]}
+  - {domain: alsen.pl, cats: [electronics]}
+  - {domain: avans.pl, cats: [electronics]}
+  - {domain: electro.pl, cats: [electronics]}
+  - {domain: zadowolenie.pl, cats: [electronics]}
+  - {domain: sferis.pl, cats: [electronics]}
+  - {domain: techplanet.pl, cats: [electronics]}
+  - {domain: proline.pl, cats: [electronics]}
+  - {domain: net-s.pl, cats: [electronics]}
+  - {domain: hardpc.pl, cats: [electronics]}
+  - {domain: botland.com.pl, cats: [electronics], search: "https://botland.com.pl/szukaj?s={q}"}
+  - {domain: kamami.pl, cats: [electronics]}
+  - {domain: conrad.pl, cats: [electronics]}
+  - {domain: redcoon.pl, cats: [electronics], enabled: false}
+  - {domain: mycenter.pl, cats: [electronics], enabled: false}
+  - {domain: neonet.pl, cats: [electronics]}
+  - {domain: maxelektro.pl, cats: [electronics]}
+  - {domain: agdhome.pl, cats: [electronics]}
+  - {domain: euroagd.pl, cats: [electronics], enabled: false}
+  - {domain: oleole.pl, cats: [electronics]}
+  - {domain: emarket.pl, cats: [electronics], enabled: false}
+  - {domain: vobis.pl, cats: [electronics]}
+  - {domain: bitcomputer.pl, cats: [electronics]}
+  - {domain: foxkomputer.pl, cats: [electronics]}
+  - {domain: camon.pl, cats: [electronics]}
+  - {domain: digital24.pl, cats: [electronics]}
+  - {domain: cyfrowe.pl, cats: [electronics]}
+  - {domain: fotoplus.pl, cats: [electronics]}
+  - {domain: fotojoker.pl, cats: [electronics]}
+  - {domain: abfoto.pl, cats: [electronics]}
+  - {domain: krakvet.pl, cats: [home]}
+  - {domain: castorama.pl, cats: [home]}
+  - {domain: leroymerlin.pl, cats: [home]}
+  - {domain: obi.pl, cats: [home], search: "https://www.obi.pl/search/{q}/"}
+  - {domain: bricoman.pl, cats: [home]}
+  - {domain: bricomarche.pl, cats: [home]}
+  - {domain: ikea.com/pl, cats: [home]}
+  - {domain: jysk.pl, cats: [home]}
+  - {domain: agatamemeble.pl, cats: [home], enabled: false}
+  - {domain: brw.pl, cats: [home]}
+  - {domain: vox.pl, cats: [home]}
+  - {domain: meble-bodzio.pl, cats: [home], enabled: false}
+  - {domain: abra-meble.pl, cats: [home]}
+  - {domain: meble-wojcik.pl, cats: [home], enabled: false}
+  - {domain: forte.com.pl, cats: [home]}
+  - {domain: signal.pl, cats: [home]}
+  - {domain: meblik.pl, cats: [home]}
+  - {domain: selsey.pl, cats: [home]}
+  - {domain: beliani.pl, cats: [home]}
+  - {domain: westwing.pl, cats: [home]}
+  - {domain: home-you.com, cats: [home]}
+  - {domain: duka.com/pl, cats: [home], brand: "Duka"}
+  - {domain: zarahome.com/pl, cats: [home], brand: "Zara Home"}
+  - {domain: hm.com/pl_pl/home, cats: [home], brand: "H&M Home"}
+  - {domain: vidaxl.pl, cats: [home]}
+  - {domain: merkuryforum.pl, cats: [home], enabled: false}
+  - {domain: bricodopot.pl, cats: [home], enabled: false}
+  - {domain: praktikera.pl, cats: [home], enabled: false}
+  - {domain: majster.pl, cats: [home]}
+  - {domain: narzedzia.pl, cats: [home]}
+  - {domain: rotopino.pl, cats: [home]}
+  - {domain: jula.pl, cats: [home]}
+  - {domain: notino.pl, cats: [beauty]}
+  - {domain: douglas.pl, cats: [beauty]}
+  - {domain: sephora.pl, cats: [beauty]}
+  - {domain: hebe.pl, cats: [beauty]}
+  - {domain: rossmann.pl, cats: [beauty]}
+  - {domain: ezebra.pl, cats: [beauty]}
+  - {domain: ekobieca.pl, cats: [beauty]}
+  - {domain: cocolita.pl, cats: [beauty]}
+  - {domain: ladymakeup.pl, cats: [beauty]}
+  - {domain: mintishop.pl, cats: [beauty]}
+  - {domain: tagomago.pl, cats: [beauty]}
+  - {domain: e-glamour.pl, cats: [beauty]}
+  - {domain: perfumesco.pl, cats: [beauty], enabled: false}
+  - {domain: iperfumy.pl, cats: [beauty]}
+  - {domain: makeup.pl, cats: [beauty]}
+  - {domain: superpharm.pl, cats: [beauty]}
+  - {domain: doz.pl, cats: [beauty]}
+  - {domain: cefarm24.pl, cats: [beauty]}
+  - {domain: gemini.pl, cats: [beauty]}
+  - {domain: wapteka.pl, cats: [beauty]}
+  - {domain: aptekawsieci.pl, cats: [beauty]}
+  - {domain: apteka-melissa.pl, cats: [beauty]}
+  - {domain: nowafarmacja.pl, cats: [beauty]}
+  - {domain: taniaksiazka.pl, cats: [books_hobby]}
+  - {domain: swiatksiazki.pl, cats: [books_hobby]}
+  - {domain: czytam.pl, cats: [books_hobby]}
+  - {domain: aros.pl, cats: [books_hobby]}
+  - {domain: bonito.pl, cats: [books_hobby]}
+  - {domain: gandalf.com.pl, cats: [books_hobby]}
+  - {domain: rebel.pl, cats: [books_hobby]}
+  - {domain: planszomania.pl, cats: [books_hobby]}
+  - {domain: aleplanszowki.pl, cats: [books_hobby]}
+  - {domain: gryplanszowe.pl, cats: [books_hobby]}
+  - {domain: muve.pl, cats: [books_hobby]}
+  - {domain: gram.pl, cats: [books_hobby]}
+  - {domain: gry-online.pl, cats: [books_hobby]}
+  - {domain: gog.com/pl, cats: [books_hobby]}
+  - {domain: skene.pl, cats: [books_hobby]}
+  - {domain: guitarcenter.pl, cats: [books_hobby]}
+  - {domain: rnr.pl, cats: [books_hobby]}
+  - {domain: supersound.pl, cats: [books_hobby]}
+  - {domain: musicstore.pl, cats: [books_hobby]}
+  - {domain: riff.net.pl, cats: [books_hobby]}
+  - {domain: smyk.com, cats: [kids, fashion]}
+  - {domain: 51015kids.eu, cats: [kids, fashion]}
+  - {domain: bartek.com.pl, cats: [kids], brand: "Bartek"}
+  - {domain: coccodrillo.eu, cats: [kids, fashion], brand: "Coccodrillo"}
+  - {domain: endo.pl, cats: [kids, fashion], brand: "Endo"}
+  - {domain: hulahop.pl, cats: [kids]}
+  - {domain: klocki.pl, cats: [kids]}
+  - {domain: damizabawki.pl, cats: [kids], enabled: false}
+  - {domain: tobi.pl, cats: [kids], enabled: false}
+  - {domain: patiimaks.pl, cats: [kids]}
+  - {domain: babyland.pl, cats: [kids], enabled: false}
+  - {domain: carrefour.pl, cats: [grocery]}
+  - {domain: frisco.pl, cats: [grocery]}
+  - {domain: auchan.pl, cats: [grocery]}
+  - {domain: biesiadowo.pl, cats: [grocery]}
+  - {domain: kaufland.pl, cats: [marketplace], search: "https://www.kaufland.pl/s/?search_value={q}"}
+  - {domain: lidl.pl, cats: [grocery, fashion, sport, home], search: "https://www.lidl.pl/q/search?q={q}", mode: browser}
+  - {domain: biedronka.pl, cats: [grocery]}
+  - {domain: dodomku.pl, cats: [grocery]}
+  - {domain: leclerc.com.pl, cats: [grocery]}
+  - {domain: polomarket.pl, cats: [grocery]}
+  - {domain: stokrotka.pl, cats: [grocery]}
+  - {domain: selgros.pl, cats: [grocery]}
+  - {domain: makro.pl, cats: [grocery]}

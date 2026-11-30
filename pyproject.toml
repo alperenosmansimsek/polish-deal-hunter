@@ -1,0 +1,18 @@
+[project]
+name = "dealhunter"
+version = "0.1.0"
+description = "Polonya e-ticaret siteleri için indirim avcısı (çoklu site tarama + filtre + tekrar göndermeme)"
+requires-python = ">=3.10"
+dependencies = ["curl_cffi>=0.17", "selectolax>=1.0", "playwright>=1.50", "PyYAML>=6.0"]
+
+[project.scripts]
+dealhunter = "dealhunter.cli:main"
+
+[tool.setuptools]
+packages = ["dealhunter", "dealhunter.extract"]
+
+[tool.setuptools.package-data]
+dealhunter = ["sites.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
