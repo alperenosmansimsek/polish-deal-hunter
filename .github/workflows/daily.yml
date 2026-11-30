@@ -51,7 +51,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           PYTHONUTF8: "1"
           SUB: ${{ inputs.sub }}
-        run: xvfb-run -a python -m dealhunter ci --sub "$SUB"
+        run: xvfb-run -a python -m dealhunter ci --sub="$SUB"
 
       - name: Durumu kaydet
         if: always()
