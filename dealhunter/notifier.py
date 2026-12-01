@@ -26,7 +26,7 @@ def format_deal(deal: Deal, html_mode: bool = True) -> str:
     else:
         lines.append(f"💰 {price}")
     if deal.reason == "price_drop" and deal.previous_price:
-        lines.append(f"📉 Fiyat düştü: {deal.previous_price:.2f} → {p.price:.2f} zł")
+        lines.append(f"📉 Price dropped: {deal.previous_price:.2f} → {p.price:.2f} zł")
     meta = []
     if p.brand:
         meta.append(esc(p.brand))
@@ -36,7 +36,7 @@ def format_deal(deal: Deal, html_mode: bool = True) -> str:
         lines.append("📏 " + esc(", ".join(p.sizes[:15])))
     elif deal.size_note:
         lines.append("📏 " + esc(deal.size_note))
-    lines.append(esc(p.url) if not html_mode else f'<a href="{html.escape(p.url, quote=True)}">Ürüne git</a>')
+    lines.append(esc(p.url) if not html_mode else f'<a href="{html.escape(p.url, quote=True)}">View product</a>')
     return "\n".join(lines)
 
 
@@ -49,7 +49,7 @@ class Notifier:
 
 class ConsoleNotifier(Notifier):
     def send(self, sub, deals):
-        print(f"\n=== #{sub.id} {sub.title()} — {len(deals)} yeni ürün ===")
+        print(f"\n=== #{sub.id} {sub.title()} — {len(deals)} new products ===")
         for d in deals:
             print(format_deal(d, html_mode=False))
             print("-" * 60)

@@ -1,7 +1,7 @@
 [project]
 name = "dealhunter"
 version = "0.1.0"
-description = "Polonya e-ticaret siteleri için indirim avcısı (çoklu site tarama + filtre + tekrar göndermeme)"
+description = "Deal hunter for Polish e-commerce sites (multi-site scanning + filters + no repeat notifications)"
 requires-python = ">=3.10"
 dependencies = ["curl_cffi>=0.17", "selectolax>=1.0", "playwright>=1.50", "PyYAML>=6.0"]
 

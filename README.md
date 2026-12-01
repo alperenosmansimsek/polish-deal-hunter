@@ -1,168 +1,168 @@
 # Polish Deal Hunter
 
-Polonya'daki ~230 e-ticaret sitesini senin filtrelerine göre (ürün, marka, cinsiyet, beden, renk, fiyat) tarar.
-**Sadece daha önce göndermediği** ürünleri gönderir. Bilgisayarında da çalışır (günde 3 kez, `schedule`), GitHub Actions üzerinde de (günde 3 kez).
-Telegram'dan /new ile yönetilir: bot soruları sorar, her takip için grupta ayrı bir konu açar, GitHub Actions günde 3 kez tarayıp ürünleri o konuya yollar.
+Scans ~230 Polish e-commerce sites against your filters (product, brand, gender, size, colour, price).
+It **only sends products it has not sent before**. It runs on your own computer (3 times a day, `schedule`) and on GitHub Actions (3 times a day).
+It is managed from Telegram with /new: the bot asks the questions, opens a separate topic in the group for each subscription, and GitHub Actions scans 3 times a day and posts the products to that topic.
 
-## Kurulum
+## Installation
 
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python -m playwright install chromium   # yalnızca Google Chrome kurulu değilse gerekir
+.venv\Scripts\python -m playwright install chromium   # only needed if Google Chrome is not installed
 ```
 
-## Kullanım
+## Usage
 
 ```powershell
-# 1) Yeni bot (abonelik) oluştur: Telegram'daki gibi 6 soruluk sihirbaz
+# 1) Create a new bot (subscription): the same 6-question wizard as in Telegram
 .venv\Scripts\python -m dealhunter new
 
-#    veya tek komutla:
-.venv\Scripts\python -m dealhunter add kurtka --brands "The North Face, Helly Hansen, Columbia" --genders "meskie, unisex" --sizes "M, L" --colors hepsi --price 900
+#    or with a single command:
+.venv\Scripts\python -m dealhunter add kurtka --brands "The North Face, Helly Hansen, Columbia" --genders "meskie, unisex" --sizes "M, L" --colors all --price 900
 
-# 2) Şimdi tara (önce --dry-run ile kaydetmeden görmek istersen)
+# 2) Scan now (use --dry-run first to see results without saving anything)
 .venv\Scripts\python -m dealhunter run --dry-run
 .venv\Scripts\python -m dealhunter run
 
-# 3) Sürekli çalıştır: her gün 08:00, 14:00, 20:00
+# 3) Run continuously: every day at 08:00, 14:00, 20:00
 .venv\Scripts\python -m dealhunter schedule --now
 ```
 
-Diğer komutlar:
+Other commands:
 
-| Komut | Ne yapar |
+| Command | What it does |
 |---|---|
-| `list` | abonelikler ve kaçar ürün gönderildiği |
-| `pause ID` / `resume ID` / `delete ID` | aboneliği durdur / devam ettir / sil |
-| `reset-seen ID` | "gönderildi" geçmişini sil (her şeyi baştan gönderir) |
-| `sites [--failed]` | hangi site çalışıyor, hangi modda (http/browser), son hata |
-| `discover [--domain X] [--force]` | sitelerin arama adresini otomatik bul (ilk taramada kendiliğinden yapılır) |
-| `test-site DOMAIN SORGU` | tek siteyi dene, çıkan ürünleri göster |
-| `browser-login DOMAIN` | görünür Chrome açar, CAPTCHA'yı bir kez elle geçersin, çerez profilde kalır |
+| `list` | subscriptions and how many products each has sent |
+| `pause ID` / `resume ID` / `delete ID` | pause / resume / delete a subscription |
+| `reset-seen ID` | clear the "sent" history (everything is sent again) |
+| `sites [--failed]` | which sites work, in which mode (http/browser), last error |
+| `discover [--domain X] [--force]` | find each site's search URL automatically (done on its own during the first scan) |
+| `test-site DOMAIN QUERY` | try a single site and show the products it returns |
+| `browser-login DOMAIN` | opens a visible Chrome so you can pass the CAPTCHA once by hand; the cookies stay in the profile |
 
-## Nasıl çalışıyor
+## How it works
 
-1. **Site seçimi**: `dealhunter/sites.yaml` içindeki siteler kategorilere ayrılmış durumda (sport, fashion, electronics, home, beauty, books_hobby, kids, grocery, marketplace). Anahtar kelimeye göre ilgili gruplar seçiliyor. Örneğin `kurtka` için sport + fashion + marketplace taranıyor. Tek markalı mağazalar (thenorthface.pl, columbiasportswear.pl…) ancak o marka istenmişse taranıyor.
-2. **Arama adresi**: `sites.yaml`'da `search:` verilmişse o kullanılıyor. Verilmemişse otomatik bulunuyor (schema.org SearchAction, sitedeki arama formu, yaygın kalıplar) ve veritabanında saklanıyor. Bulunan adres üst üste 3 kez hata verirse yeniden aranıyor.
-3. **Sayfa çekme**:
-   - Önce `curl_cffi` ile gerçek Chrome'un TLS/HTTP2 parmak iziyle istek atılıyor. Hızlı ve sitelerin çoğunda geçiyor.
-   - Engellenirse ya da ürünler JavaScript ile yükleniyorsa, kurulu Google Chrome Playwright ile açılıyor (kalıcı profil, ekran dışı pencere). Cloudflare/Turnstile kontrolleri burada geçiliyor.
-   - Her sitenin hangi modda çalıştığı hatırlanıyor.
-4. **Ürün çıkarma** (siteye özel kod yok):
+1. **Site selection**: the sites in `dealhunter/sites.yaml` are split into categories (sport, fashion, electronics, home, beauty, books_hobby, kids, grocery, marketplace). The relevant groups are picked from the keyword. For example `kurtka` scans sport + fashion + marketplace. Single-brand stores (thenorthface.pl, columbiasportswear.pl…) are only scanned when that brand is requested.
+2. **Search URL**: if `sites.yaml` has a `search:` entry, that is used. Otherwise it is discovered automatically (schema.org SearchAction, the site's search form, common patterns) and stored in the database. If a discovered URL fails 3 times in a row, it is searched for again.
+3. **Fetching pages**:
+   - First a request is made with `curl_cffi` using real Chrome's TLS/HTTP2 fingerprint. It is fast and gets through on most sites.
+   - If that is blocked, or the products are loaded with JavaScript, the installed Google Chrome is opened through Playwright (persistent profile, off-screen window). Cloudflare/Turnstile checks are passed here.
+   - The mode each site works in is remembered.
+4. **Product extraction** (no site-specific code):
    - JSON-LD (schema.org Product/ItemList)
-   - Sayfaya gömülü JSON durumları (Next.js/Nuxt/Redux)
-   - Genel "ürün kartı" algoritması: fiyat → aynı ebeveyn altında tekrar eden kart → başlık, link, resim, eski fiyat
-   - "Son 30 günün en düşük fiyatı" (Omnibus), kargo, taksit ve "-100 zł" rozetleri ayıklanıyor.
-5. **Filtre ve normalizasyon** (`normalize.py`):
-   - Ürün türü eşleşmesi (kurtka → kurtk*, parka, softshell…)
-   - Marka takma adları (TNF = The North Face)
-   - Cinsiyet (męska/damska/unisex/dziecięca)
-   - Renk (czarny/czarna/black/siyah → black)
-   - Beden (XXL=2XL, 43 ↔ 43 1/3)
-   - Fiyat aralığı
-   - Ürün bilgisi bilinmiyorsa (renk ya da cinsiyet yazmıyorsa) ürün elenmiyor.
-6. **Beden kontrolü**: Liste sayfasında beden bilgisi yoksa ürün sayfası açılıp stoktaki bedenler okunuyor (JSON-LD varyantları ya da beden seçici). Sonuç 10 saat önbellekte tutuluyor. Doğrulanamazsa ürün "beden doğrulanamadı" notuyla gönderiliyor (`SIZE_UNKNOWN_POLICY=skip` ile bu davranış kapatılabilir).
-7. **Tekrar göndermeme**: Her gönderilen ürün, takip parametreleri temizlenmiş URL'siyle ve site+başlık+fiyat anahtarıyla `seen` tablosuna yazılıyor. Bir sonraki taramada aynı ürün bir daha gönderilmiyor. İstersen `NOTIFY_PRICE_DROPS=true` ile, gönderilmiş bir ürün %10+ ucuzlarsa tekrar gönderiliyor.
-8. **İlk tarama**: Yeni bir abonelik ilk taramada yüzlerce, hatta binlerce eşleşme bulabiliyor. Telegram'ı doldurmamak için bunların en iyi 40'ı gönderiliyor (önce bedeni doğrulanmışlar, sonra en büyük indirim), kalanlar "görüldü" olarak kaydediliyor. Sonraki taramalarda sadece yeni çıkan ilanlar geliyor.
+   - JSON state embedded in the page (Next.js/Nuxt/Redux)
+   - A generic "product card" algorithm: price → repeating card under the same parent → title, link, image, old price
+   - "Lowest price in the last 30 days" (Omnibus), shipping, instalment and "-100 zł" badges are filtered out.
+5. **Filtering and normalisation** (`normalize.py`):
+   - Product type matching (kurtka → kurtk*, parka, softshell…)
+   - Brand aliases (TNF = The North Face)
+   - Gender (męska/damska/unisex/dziecięca)
+   - Colour (czarny/czarna/black/siyah → black)
+   - Size (XXL=2XL, 43 ↔ 43 1/3)
+   - Price range
+   - If a product detail is unknown (no colour or gender given), the product is not filtered out.
+6. **Size check**: if the listing page has no size information, the product page is opened and the in-stock sizes are read (JSON-LD variants or the size picker). The result is cached for 10 hours. If it cannot be verified, the product is sent with a "size could not be verified" note (turn this off with `SIZE_UNKNOWN_POLICY=skip`).
+7. **No repeats**: every product that is sent is written to the `seen` table with its URL (tracking parameters stripped) and a site+title+price key. The same product is never sent again in a later scan. Optionally, with `NOTIFY_PRICE_DROPS=true`, a product that was already sent is sent again if it gets 10%+ cheaper.
+8. **First scan**: a new subscription can find hundreds or even thousands of matches on its first scan. To avoid flooding Telegram, the best 40 are sent (size-verified first, then the biggest discount) and the rest are recorded as "seen". After that only newly listed items arrive.
 
-## Ayarlar
+## Settings
 
-Hepsi ortam değişkeniyle değiştirilebilir (`DEALHUNTER_<AD>`, tam liste `dealhunter/config.py` içinde):
+All of them can be changed with environment variables (`DEALHUNTER_<NAME>`, full list in `dealhunter/config.py`):
 
-| Değişken | Varsayılan | |
+| Variable | Default | |
 |---|---|---|
-| `DEALHUNTER_RUN_TIMES` | `08:00,14:00,20:00` | tarama saatleri |
-| `DEALHUNTER_HTTP_WORKERS` | `12` | paralel site |
-| `DEALHUNTER_PER_DOMAIN_DELAY` | `1.5` | aynı siteye istekler arası saniye |
-| `DEALHUNTER_BROWSER_ENABLED` | `true` | Chrome yedeği |
-| `DEALHUNTER_BROWSER_HEADLESS` | `false` | headless Cloudflare'e takılıyor; pencere ekran dışında açılır |
+| `DEALHUNTER_RUN_TIMES` | `08:00,14:00,20:00` | scan times |
+| `DEALHUNTER_HTTP_WORKERS` | `12` | sites in parallel |
+| `DEALHUNTER_PER_DOMAIN_DELAY` | `1.5` | seconds between requests to the same site |
+| `DEALHUNTER_BROWSER_ENABLED` | `true` | Chrome fallback |
+| `DEALHUNTER_BROWSER_HEADLESS` | `false` | headless gets stuck on Cloudflare; the window opens off-screen |
 | `DEALHUNTER_SIZE_UNKNOWN_POLICY` | `send` | `send` / `skip` |
-| `DEALHUNTER_NOTIFY_PRICE_DROPS` | `false` | ucuzlayanı tekrar gönder |
-| `DEALHUNTER_SEARCH_PER_BRAND` | `true` | her marka için ayrı arama ("kurtka columbia") |
-| `DEALHUNTER_FIRST_RUN_MAX` | `40` | yeni aboneliğin ilk taramasında en iyi N ürünü gönderir, kalanları "görüldü" sayar (`0` = hepsini gönder) |
-| `DEALHUNTER_MAX_DEALS_PER_RUN` | `60` | sonraki taramalarda tek seferde en fazla N mesaj gönderir, kalanlar bir sonraki taramada gelir |
-| `DEALHUNTER_RETRY_DISCOVERY_DAYS` | `7` | arama adresi bulunamayan siteyi N gün boyunca tekrar denemez (`discover` komutu bu süreyi beklemez) |
+| `DEALHUNTER_NOTIFY_PRICE_DROPS` | `false` | resend items that got cheaper |
+| `DEALHUNTER_SEARCH_PER_BRAND` | `true` | a separate search for each brand ("kurtka columbia") |
+| `DEALHUNTER_FIRST_RUN_MAX` | `40` | on a new subscription's first scan, send the best N products and count the rest as "seen" (`0` = send all) |
+| `DEALHUNTER_MAX_DEALS_PER_RUN` | `60` | on later scans, send at most N messages at once; the rest arrive on the next scan |
+| `DEALHUNTER_RETRY_DISCOVERY_DAYS` | `7` | a site whose search URL could not be found is not retried for N days (the `discover` command does not wait for this) |
 
-### Siteye elle arama adresi eklemek
+### Adding a search URL to a site by hand
 
-Otomatik keşif bir siteyi bulamazsa `dealhunter/sites.yaml` dosyasına `search:` satırı eklenebilir. `{q}` yerine arama kelimesi geliyor. Erkek ve kadın listeleri ayrı sayfalardaysa liste olarak verilebilir:
+If automatic discovery cannot handle a site, add a `search:` line to `dealhunter/sites.yaml`. `{q}` is replaced by the search term. If the men's and women's listings are on separate pages, give them as a list:
 
 ```yaml
   - {domain: answear.com, cats: [fashion, sport], search: ["https://answear.com/k/on?q={q}", "https://answear.com/k/ona?q={q}"]}
   - {domain: zara.com/pl, cats: [fashion], brand: "Zara", search: "https://www.zara.com/pl/pl/search?searchTerm={q}", mode: browser}
 ```
 
-`mode: browser` siteyi doğrudan Chrome ile açar. `enabled: false` siteyi tamamen kapatır.
+`mode: browser` opens the site directly in Chrome. `enabled: false` turns the site off completely.
 
-## Telegram + GitHub kurulumu
+## Telegram + GitHub setup
 
-Kullanım şöyle olacak:
-1. Telegram grubunun **General** konusunda bota `/new` yazıyorsun.
-2. Bot soruları sırayla soruyor: ürün → marka → cinsiyet → beden/numara → renk → fiyat → onay.
-3. "evet" deyince grupta **yeni bir konu (kanal)** açılıyor, örneğin `Kurtka | The North Face, Columbia | M, L | 900 PLN`, ve oraya "🎯 Filtreleriniz Alındı!" yazılıyor.
-4. Filtreler GitHub reposuna `subscriptions/*.json` olarak kaydediliyor ve ilk tarama hemen başlıyor.
-5. GitHub Actions bundan sonra her gün 08:23, 14:23 ve 20:23'te (Varşova, kış saati) bütün siteleri tarıyor. GitHub bir seferi atlarsa Worker ~1,5 saat sonra taramayı kendisi başlatıyor. Yeni bulunan ürünler linkleriyle o konuya geliyor. Aynı ürün bir daha gelmiyor.
+This is how it is used:
+1. In the **General** topic of the Telegram group you write `/new` to the bot.
+2. The bot asks its questions one by one: product → brand → gender → size → colour → price → confirmation.
+3. When you answer "yes", a **new topic (channel)** is opened in the group, for example `Kurtka | The North Face, Columbia | M, L | 900 PLN`, and "🎯 Filters saved!" is posted there.
+4. The filters are saved to the GitHub repo as `subscriptions/*.json` and the first scan starts right away.
+5. From then on GitHub Actions scans every site every day at 08:23, 14:23 and 20:23 (Warsaw, winter time). If GitHub skips a run, the Worker starts the scan itself ~1.5 hours later. Newly found products are posted to that topic with their links. The same product never arrives twice.
 
 ```
-Telegram ──/new, cevaplar──▶ Cloudflare Worker (sohbet botu, 7/24)
-                                 │ konu açar, subscriptions/*.json yazar, taramayı tetikler
+Telegram ──/new, answers──▶ Cloudflare Worker (chat bot, 24/7)
+                                 │ opens a topic, writes subscriptions/*.json, triggers the scan
                                  ▼
-                             GitHub repo ──▶ GitHub Actions (günde 3 kez + anlık)
-                                                 │ siteleri tarar
-Telegram konusu ◀──── ürün mesajları ────────────┘
+                             GitHub repo ──▶ GitHub Actions (3 times a day + on demand)
+                                                 │ scans the sites
+Telegram topic ◀───── product messages ──────────┘
 ```
 
-Kanal içindeki komutlar: `/tara` (şimdi tara), `/filtre`, `/durdur`, `/devam`, `/sil`. Her yerde çalışanlar: `/liste`, `/iptal`.
+Commands inside a topic: `/tara` (scan now), `/filtre` (show filters), `/durdur` (pause), `/devam` (resume), `/sil` (delete). Commands that work anywhere: `/liste` (list), `/iptal` (cancel).
 
 ### 1) Telegram
 
-1. @BotFather → `/newbot` → token'ı al. Aynı yerde `/setprivacy` → botunu seç → **Disable**. Bu adım, botun gruptaki cevaplarını okuyabilmesi için gerekli.
-2. Grup ayarlarından **Topics (Konular)** açık olsun.
-3. Botu gruba ekle ve **yönetici** yap. **Manage Topics / Konuları yönet** izni açık olsun.
+1. @BotFather → `/newbot` → get the token. In the same place: `/setprivacy` → choose your bot → **Disable**. This is needed so the bot can read the answers in the group.
+2. Turn on **Topics** in the group settings.
+3. Add the bot to the group and make it an **admin** with the **Manage Topics** permission.
 
 ### 2) GitHub
 
-1. Bu klasörü yeni bir **public** repo olarak push'la (`main` dalı).
-2. Repo → Settings → Secrets and variables → Actions → **New repository secret**: `TELEGRAM_BOT_TOKEN` = bot token'ı.
+1. Push this folder as a new **public** repo (`main` branch).
+2. Repo → Settings → Secrets and variables → Actions → **New repository secret**: `TELEGRAM_BOT_TOKEN` = the bot token.
 3. Repo → Settings → Actions → General → Workflow permissions: **Read and write permissions**.
-4. Worker için bir token oluştur: GitHub → Settings → Developer settings → Fine-grained tokens. Sadece bu repo seçili olsun. İzinler: **Contents: Read and write**, **Actions: Read and write**.
+4. Create a token for the Worker: GitHub → Settings → Developer settings → Fine-grained tokens. Select only this repo. Permissions: **Contents: Read and write**, **Actions: Read and write**.
 
-### 3) Cloudflare Worker (ücretsiz)
+### 3) Cloudflare Worker (free)
 
 ```powershell
 cd worker
 npm install
 npx wrangler login
-npx wrangler kv namespace create STATE        # çıkan id'yi wrangler.toml'daki KV_NAMESPACE_ID yerine yaz
-# wrangler.toml içinde GITHUB_REPO = "kullanici/repo" yap
+npx wrangler kv namespace create STATE        # put the printed id in place of KV_NAMESPACE_ID in wrangler.toml
+# in wrangler.toml set GITHUB_REPO = "user/repo"
 npx wrangler secret put BOT_TOKEN
-npx wrangler secret put GITHUB_TOKEN          # 2. adımdaki fine-grained token
-npx wrangler secret put WEBHOOK_SECRET        # rastgele uzun bir metin
-npx wrangler deploy                           # https://dealhunter-bot.<hesap>.workers.dev adresini verir
+npx wrangler secret put GITHUB_TOKEN          # the fine-grained token from step 2
+npx wrangler secret put WEBHOOK_SECRET        # a long random string
+npx wrangler deploy                           # prints the https://dealhunter-bot.<account>.workers.dev URL
 
-$env:BOT_TOKEN="..."; $env:WEBHOOK_SECRET="..."; $env:WORKER_URL="https://dealhunter-bot.<hesap>.workers.dev"
-node set-webhook.mjs                          # Telegram'a Worker adresini bildirir, komut menüsünü kurar
+$env:BOT_TOKEN="..."; $env:WEBHOOK_SECRET="..."; $env:WORKER_URL="https://dealhunter-bot.<account>.workers.dev"
+node set-webhook.mjs                          # tells Telegram the Worker URL and sets up the command menu
 ```
 
-Gruba `/new` yaz, bot cevap veriyorsa kurulum tamam. Botu sadece kendi grubunda kullanmak için grubun id'sini (`-100...`) `wrangler.toml`'daki `ALLOWED_CHAT_IDS`'e yazıp `npx wrangler deploy` ile yeniden yükle.
+Write `/new` in the group; if the bot answers, setup is done. To use the bot only in your own group, put the group id (`-100...`) in `ALLOWED_CHAT_IDS` in `wrangler.toml` and redeploy with `npx wrangler deploy`.
 
-### Bilmen gerekenler
+### Good to know
 
-- **Durum saklama**: "Gönderildi" geçmişi her taramadan sonra repodaki `state` dalına tek dosya olarak yazılıyor (`dealhunter.db`). Bu dalı silersen geçmiş sıfırlanır.
-- **Repo public**: Abonelik dosyaları ve `state` dalı herkese görünür. Token'lar görünmez, GitHub Secrets ve Cloudflare'de duruyor.
-- **60 gün kuralı**: GitHub, 60 gün boyunca hiç commit almayan public repolarda zamanlanmış taramayı kapatıyor. Bot her `/new`, `/durdur` ya da `/sil` işleminde commit atıyor. Uzun süre hiçbir şeyi değiştirmezsen Actions sekmesinden **Enable workflow** demen gerekebilir.
-- **GitHub sunucularının IP'si**: Bazı siteler (özellikle bot korumalı olanlar) veri merkezi IP'lerini kendi bilgisayarına göre daha sık engelliyor. Hangi sitelerin çalıştığını her çalışmanın loglarında görebilirsin (Actions → çalışma → "Tara ve Telegram'a gönder").
-- **Aynı anda iki tarama**: Çalışmazlar, sırayla çalışırlar. Kısa sürede çok sayıda `/new` ve `/tara` gelirse bazı anlık taramalar birleşebilir. Atlanan abonelik bir sonraki planlı taramada çalışır.
-- Worker'daki cevap kontrolleri `worker/src/vocab.json` dosyasını kullanıyor. Bu dosya `normalize.py`'den üretiliyor. Renk ya da cinsiyet sözlüğünü değiştirirsen `python -m dealhunter export-vocab` çalıştır.
+- **State storage**: the "sent" history is written as a single file (`dealhunter.db`) to the repo's `state` branch after every scan. Deleting that branch resets the history.
+- **The repo is public**: subscription files and the `state` branch are visible to everyone. Tokens are not; they live in GitHub Secrets and Cloudflare.
+- **60-day rule**: GitHub disables scheduled runs in public repos that get no commits for 60 days. The bot commits on every `/new`, `/durdur` or `/sil`. If you change nothing for a long time, you may need to click **Enable workflow** in the Actions tab.
+- **GitHub server IPs**: some sites (especially bot-protected ones) block data-centre IPs more often than your home computer. You can see which sites worked in each run's logs (Actions → run → "Scan and send to Telegram").
+- **Two scans at once**: they don't run in parallel, they queue. If many `/new` and `/tara` requests arrive in a short time, some on-demand scans may be merged. A skipped subscription runs on the next scheduled scan.
+- The Worker's answer checks use `worker/src/vocab.json`. That file is generated from `normalize.py`. If you change the colour or gender vocabulary, run `python -m dealhunter export-vocab`.
 
-### Kendi kodunla bağlamak (opsiyonel)
+### Wiring it up with your own code (optional)
 
-Worker kullanmak istemezsen aynı parçalar Python'da da var: `dealhunter.wizard.Wizard` (soru-cevap akışı) ve `dealhunter.telegram.TelegramNotifier` (gönderim, `sub.chat_ref = "chat_id:topic_id"`).
+If you don't want to use the Worker, the same pieces exist in Python: `dealhunter.wizard.Wizard` (question-and-answer flow) and `dealhunter.telegram.TelegramNotifier` (sending, `sub.chat_ref = "chat_id:topic_id"`).
 
-## Windows'ta arka planda çalıştırmak
+## Running in the background on Windows
 
-`schedule` komutunu açık bırakmak istemiyorsan Görev Zamanlayıcı'ya tek seferlik `run` komutunu 3 saat için ekleyebilirsin:
+If you don't want to leave the `schedule` command open, you can add a one-off `run` command to Task Scheduler for 3 times of day:
 
 ```powershell
 $bat = "$PWD\dealhunter.bat"
@@ -171,13 +171,13 @@ foreach ($t in "08:00","14:00","20:00") {
 }
 ```
 
-`dealhunter.bat` kendi klasörüne geçip venv içindeki Python'u kullanıyor; bütün komutlar `dealhunter.bat run`, `dealhunter.bat list` gibi onunla da çalışıyor.
+`dealhunter.bat` switches to its own folder and uses the Python inside the venv; every command works through it too, e.g. `dealhunter.bat run`, `dealhunter.bat list`.
 
-## Testler
+## Tests
 
 ```powershell
 .venv\Scripts\pip install -r requirements-dev.txt
 .venv\Scripts\python -m pytest
 ```
 
-Worker testleri: `cd worker && npm test`
+Worker tests: `cd worker && npm test`

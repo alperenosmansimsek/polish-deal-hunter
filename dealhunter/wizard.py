@@ -1,4 +1,4 @@
-"""Conversation flow for creating a subscription ("Yeni sohbet").
+"""Conversation flow for creating a subscription ("new chat").
 
 Transport independent: a Telegram handler (or the CLI) just does
     w = Wizard(); send(w.start())
@@ -45,14 +45,14 @@ class Wizard:
 
     def start(self) -> str:
         self.step = 0
-        return "1️⃣ Hangi ürünü arıyorsun? (Örn: kurtka, buty, plecak)"
+        return "1️⃣ What product are you looking for? (e.g. kurtka, buty, plecak)"
 
     def _brand_question(self) -> str:
         canon = resolve_keyword(self.data["keyword"]).get("canonical")
         sugg = POPULAR_BRANDS.get(canon or "", [])
-        q = "2️⃣ Markalar neler? (Virgülle ayırabilirsin, örn: Nike, Adidas, Salomon veya hepsi)"
+        q = "2️⃣ Which brands? (Separate with commas, e.g. Nike, Adidas, Salomon or all)"
         if sugg:
-            q += "\nPopüler markalar:\n" + "\n".join(f"• {b}" for b in sugg)
+            q += "\nPopular brands:\n" + "\n".join(f"• {b}" for b in sugg)
         return q
 
     def answer(self, text: str) -> tuple[str, bool]:
@@ -60,59 +60,59 @@ class Wizard:
         step = STEPS[self.step]
         if step == "keyword":
             if not text or is_all(text):
-                return "Lütfen bir ürün yaz (örn: kurtka).", False
+                return "Please write a product (e.g. kurtka).", False
             self.data["keyword"] = text
             self.step += 1
             return self._brand_question(), False
         if step == "brands":
             self.data["brands"] = [] if is_all(text) else split_list(text)
             self.step += 1
-            return "3️⃣ Cinsiyet/Kategori nedir? (Örn: meskie, damskie, unisex veya hepsi)", False
+            return "3️⃣ Gender/category? (e.g. meskie, damskie, unisex or all)", False
         if step == "genders":
             g = parse_genders(text)
             if not g and not is_all(text):
-                return "Anlayamadım. meskie / damskie / unisex / dzieciece veya hepsi yaz.", False
+                return "I didn't understand. Write meskie / damskie / unisex / dzieciece or all.", False
             self.data["genders"] = g
             self.step += 1
-            return "4️⃣ Beden / Numara nedir? (Örn: M, L veya 43, 44 ya da hepsi)", False
+            return "4️⃣ Size? (e.g. M, L or 43, 44 or all)", False
         if step == "sizes":
             self.data["sizes"] = parse_sizes(text)
             self.step += 1
-            return "5️⃣ Renk nedir? (Örn: czarny, czerwony veya hepsi)", False
+            return "5️⃣ Colour? (e.g. czarny, czerwony or all)", False
         if step == "colors":
             c = parse_colors(text)
             if not c and not is_all(text):
-                return "Rengi tanıyamadım. Örn: czarny, biały, niebieski, zielony… veya hepsi.", False
+                return "I didn't recognise the colour. E.g. czarny, biały, niebieski, zielony… or all.", False
             self.data["colors"] = c
             self.step += 1
-            return "6️⃣ Fiyat aralığı? (Örn: max 200, 100-300 veya hepsi)", False
+            return "6️⃣ Price range? (e.g. max 200, 100-300 or all)", False
         if step == "price":
             lo, hi = parse_price_range(text)
             if lo is None and hi is None and not is_all(text):
-                return "Fiyatı anlayamadım. Örn: 200 (en fazla), 100-300 veya hepsi.", False
+                return "I didn't understand the price. E.g. 200 (at most), 100-300 or all.", False
             self.data["price_min"], self.data["price_max"] = lo, hi
             self.subscription = Subscription(
                 keyword=self.data["keyword"], brands=self.data["brands"], genders=self.data["genders"],
                 sizes=self.data["sizes"], colors=self.data["colors"], price_min=lo, price_max=hi)
             self.step += 1
-            return self.summary() + "\n\n✅ Onaylıyor musun? (evet / hayır)", False
+            return self.summary() + "\n\n✅ Confirm? (yes / no)", False
         if step == "confirm":
             if text.lower() in ("evet", "e", "yes", "y", "tak", "ok", "tamam"):
-                return f"🤖 Bot oluşturuldu: {self.subscription.title()}\nGünde birkaç kez taranacak, yeni ürünler buraya gelecek.", True
+                return f"🤖 Bot created: {self.subscription.title()}\nIt will be scanned a few times a day; new products will be posted here.", True
             self.subscription = None
-            return "İptal edildi. Baştan başlamak için /yeni yaz.", True
+            return "Cancelled. Write /yeni to start over.", True
         return "", True
 
     def summary(self) -> str:
         s = self.subscription
         def show(v):
-            return ", ".join(v) if v else "hepsi"
-        price = "hepsi"
+            return ", ".join(v) if v else "all"
+        price = "all"
         if s.price_min is not None and s.price_max is not None:
             price = f"{s.price_min:g}–{s.price_max:g} zł"
         elif s.price_max is not None:
-            price = f"en fazla {s.price_max:g} zł"
+            price = f"at most {s.price_max:g} zł"
         elif s.price_min is not None:
-            price = f"en az {s.price_min:g} zł"
-        return (f"📋 Özet\nÜrün: {s.keyword}\nMarka: {show(s.brands)}\nCinsiyet: {show(s.genders)}\n"
-                f"Beden: {show(s.sizes)}\nRenk: {show(s.colors)}\nFiyat: {price}")
+            price = f"at least {s.price_min:g} zł"
+        return (f"📋 Summary\nProduct: {s.keyword}\nBrands: {show(s.brands)}\nGender: {show(s.genders)}\n"
+                f"Size: {show(s.sizes)}\nColour: {show(s.colors)}\nPrice: {price}")

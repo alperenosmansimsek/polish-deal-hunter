@@ -75,8 +75,8 @@ test("full wizard creates a topic, commits filters and starts a scan", async () 
   const t = setup();
   await t.send("/new@alperen_deals_bot");
   for (const a of ["kurtka", "The North Face, Columbia", "meskie, unisex", "M, L", "hepsi", "max 900"]) await t.send(a);
-  assert.match(t.sent().at(-1), /Onaylıyor musun/);
-  assert.match(t.sent().at(-1), /Fiyat: 900 PLN/);
+  assert.match(t.sent().at(-1), /Confirm\?/);
+  assert.match(t.sent().at(-1), /Price: 900 PLN/);
   await t.send("evet");
   const topic = t.calls.find((c) => c.url.endsWith("/createForumTopic"));
   assert.equal(topic.body.name, "Kurtka | The North Face, Columbia | M, L | 900 PLN");
@@ -85,7 +85,7 @@ test("full wizard creates a topic, commits filters and starts a scan", async () 
   assert.deepEqual(file.answers, { keyword: "kurtka", brands: "The North Face, Columbia", genders: "meskie, unisex",
     sizes: "M, L", colors: "hepsi", price: "max 900" });
   const welcome = t.calls.find((c) => c.url.endsWith("/sendMessage") && c.body.message_thread_id === 77);
-  assert.match(welcome.body.text, /Filtreleriniz Alındı/);
+  assert.match(welcome.body.text, /Filters saved/);
   const d = t.calls.find((c) => c.url.includes("/dispatches"));
   assert.deepEqual(d.body, { ref: "main", inputs: { sub: "-100123:77" } });
   assert.equal(t.kv.size, 0);
@@ -95,16 +95,16 @@ test("brand suggestions, re-asking on bad answers, cancel", async () => {
   const t = setup();
   await t.send("/yeni");
   await t.send("kurtka");
-  assert.match(t.sent().at(-1), /Popüler markalar:\n• The North Face/);
+  assert.match(t.sent().at(-1), /Popular brands:\n• The North Face/);
   await t.send("hepsi");
   await t.send("bilmiyorum");
-  assert.match(t.sent().at(-1), /Anlayamadım/);
+  assert.match(t.sent().at(-1), /I didn't understand/);
   await t.send("kadın");
-  assert.match(t.sent().at(-1), /Beden/);
+  assert.match(t.sent().at(-1), /Size\?/);
   await t.send("38");
-  await t.send("mavi-yeşilimsi bir şey");   // 'mavi' prefix -> blue, accepted
+  await t.send("mavi-yeşilimsi bir şey");   // Turkish 'mavi' (blue) prefix -> blue, accepted
   await t.send("ucuz olsun");
-  assert.match(t.sent().at(-1), /Fiyatı anlayamadım/);
+  assert.match(t.sent().at(-1), /didn't understand the price/);
   await t.send("/iptal");
   assert.equal(t.kv.size, 0);
 });
@@ -135,7 +135,7 @@ test("topic commands: pause, filters, delete", async () => {
   let f = JSON.parse(Buffer.from(t.files.get("subscriptions/-100123_77.json").content, "base64").toString());
   assert.equal(f.active, false);
   await t.send("/filtre", inTopic);
-  assert.match(t.sent().at(-1), /Durdurulmuş/);
+  assert.match(t.sent().at(-1), /Paused/);
   await t.send("/liste");
   assert.match(t.sent().at(-1), /⏸ Buty \| Nike \| 43 \| 100-300 PLN/);
   await t.send("/sil", inTopic);
@@ -160,5 +160,5 @@ test("parsers mirror the python ones", () => {
   assert.deepEqual(parsePrice("100-300 zł"), [100, 300]);
   assert.deepEqual(parsePrice("en az 150"), [150, null]);
   assert.equal(topicName({ keyword: "kurtka", brands: "The North Face", sizes: "hepsi", price: "250" }), "Kurtka | The North Face | 250 PLN");
-  assert.equal(wizardStep({ step: 0, answers: {} }, "hepsi").reply, "Lütfen bir ürün yaz (örn: kurtka).");
+  assert.equal(wizardStep({ step: 0, answers: {} }, "hepsi").reply, "Please write a product (e.g. kurtka).");
 });

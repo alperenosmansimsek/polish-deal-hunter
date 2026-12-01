@@ -209,7 +209,7 @@ class BrowserFetcher:
         self._start()
         page = self._ctx.new_page()
         page.goto(url)
-        input(f"Tarayıcıda {url} açıldı. Doğrulamayı geçtikten sonra Enter'a bas...")
+        input(f"Opened {url} in the browser. Press Enter after passing the verification...")
         page.close()
 
     def close(self):

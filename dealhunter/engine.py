@@ -283,9 +283,9 @@ class Engine:
                         out.append(Deal(sub.id, p))
                     continue
                 if config.SIZE_UNKNOWN_POLICY == "send":
-                    out.append(Deal(sub.id, p, size_note="beden doğrulanamadı"))
+                    out.append(Deal(sub.id, p, size_note="size could not be verified"))
         if config.SIZE_UNKNOWN_POLICY == "send":
-            out.extend(Deal(sub.id, p, size_note="beden doğrulanamadı") for p in rest)
+            out.extend(Deal(sub.id, p, size_note="size could not be verified") for p in rest)
         return out
 
     def run_all(self, dry_run: bool = False, progress=None) -> dict[int, list[Deal]]:

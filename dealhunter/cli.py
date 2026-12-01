@@ -42,7 +42,7 @@ def cmd_new(args, store):
         if done:
             if w.subscription:
                 sid = store.add_subscription(w.subscription)
-                print(f"(abonelik #{sid} kaydedildi — ilk taramayı başlatmak için: python -m dealhunter run --sub {sid})")
+                print(f"(subscription #{sid} saved — to start the first scan: python -m dealhunter run --sub {sid})")
             return
 
 
@@ -50,39 +50,39 @@ def cmd_add(args, store):
     from .models import Subscription
     from .normalize import parse_colors, parse_genders, parse_price_range, parse_sizes
     from .text import split_list
-    lo, hi = parse_price_range(args.price or "hepsi")
-    s = Subscription(keyword=args.keyword, brands=split_list(args.brands or ""), genders=parse_genders(args.genders or "hepsi"),
-                     sizes=parse_sizes(args.sizes or "hepsi"), colors=parse_colors(args.colors or "hepsi"),
+    lo, hi = parse_price_range(args.price or "all")
+    s = Subscription(keyword=args.keyword, brands=split_list(args.brands or ""), genders=parse_genders(args.genders or "all"),
+                     sizes=parse_sizes(args.sizes or "all"), colors=parse_colors(args.colors or "all"),
                      price_min=lo, price_max=hi, name=args.name or "",
                      categories=split_list(args.categories or ""), chat_ref=args.chat_ref)
     sid = store.add_subscription(s)
-    print(f"abonelik #{sid}: {s.title()}")
-    print(f"  marka={s.brands or 'hepsi'} cinsiyet={s.genders or 'hepsi'} beden={s.sizes or 'hepsi'} renk={s.colors or 'hepsi'} fiyat={lo}-{hi}")
+    print(f"subscription #{sid}: {s.title()}")
+    print(f"  brands={s.brands or 'all'} genders={s.genders or 'all'} sizes={s.sizes or 'all'} colors={s.colors or 'all'} price={lo}-{hi}")
 
 
 def cmd_list(args, store):
     subs = store.list_subscriptions()
     if not subs:
-        print("Abonelik yok. Oluştur: python -m dealhunter new")
+        print("No subscriptions. Create one: python -m dealhunter new")
     for s in subs:
-        flag = "aktif" if s.active else "durduruldu"
-        print(f"#{s.id:<3} [{flag}] {s.title()}  | marka={s.brands or 'hepsi'} cinsiyet={s.genders or 'hepsi'} "
-              f"beden={s.sizes or 'hepsi'} renk={s.colors or 'hepsi'} fiyat={s.price_min}-{s.price_max} "
-              f"| gönderilen={store.seen_count(s.id)}")
+        flag = "active" if s.active else "paused"
+        print(f"#{s.id:<3} [{flag}] {s.title()}  | brands={s.brands or 'all'} genders={s.genders or 'all'} "
+              f"sizes={s.sizes or 'all'} colors={s.colors or 'all'} price={s.price_min}-{s.price_max} "
+              f"| sent={store.seen_count(s.id)}")
 
 
 def cmd_delete(args, store):
     store.delete_subscription(args.id)
-    print(f"#{args.id} silindi")
+    print(f"#{args.id} deleted")
 
 
 def cmd_pause(args, store, active=False):
     s = store.get_subscription(args.id)
     if not s:
-        sys.exit(f"#{args.id} bulunamadı")
+        sys.exit(f"#{args.id} not found")
     s.active = active
     store.update_subscription(s)
-    print(f"#{s.id} {'aktif' if active else 'durduruldu'}")
+    print(f"#{s.id} {'active' if active else 'paused'}")
 
 
 def _engine(args, store, console=True):
@@ -105,16 +105,16 @@ def cmd_ci(args, store):
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token and not args.dry_run:
-        print("TELEGRAM_BOT_TOKEN tanımlı değil.", file=sys.stderr)
+        print("TELEGRAM_BOT_TOKEN is not set.", file=sys.stderr)
         sys.exit(2)
     if config.SEED_FILE.exists():
         n = store.seed_site_states(json.loads(config.SEED_FILE.read_text(encoding="utf-8")))
         if n:
-            print(f"{n} site için kayıtlı arama adresi yüklendi")
+            print(f"loaded saved search URLs for {n} sites")
     subs = [s for s in sync(store, config.SUBSCRIPTIONS_DIR) if s.active]
     if args.sub:
         subs = [s for s in subs if s.chat_ref == args.sub]
-    print(f"{len(subs)} abonelik taranacak")
+    print(f"{len(subs)} subscriptions to scan")
     notifier = MultiNotifier(JsonlNotifier(), *([TelegramNotifier(token)] if token and not args.dry_run else []))
     eng = Engine(store, notifier, use_browser=False if args.no_browser else None)
     failed = 0
@@ -126,13 +126,13 @@ def cmd_ci(args, store):
                 deals = eng.run_subscription(s, dry_run=args.dry_run, progress=_progress)
             except Exception as e:   # one broken subscription must not stop the others
                 logging.exception("subscription %s crashed", s.chat_ref)
-                print(f"  HATA: {e}")
+                print(f"  ERROR: {e}")
                 failed += 1
                 continue
             res = getattr(eng, "last_results", [])
             ok = sum(1 for r in res if r.ok)
-            print(f"■ {ok}/{len(res)} site, {sum(len(r.products) for r in res)} ürün, {len(deals)} {'bulundu (dry-run)' if args.dry_run else 'gönderildi'}, "
-                  f"{time.time() - t0:.0f} sn", flush=True)
+            print(f"■ {ok}/{len(res)} sites, {sum(len(r.products) for r in res)} products, {len(deals)} {'found (dry-run)' if args.dry_run else 'sent'}, "
+                  f"{time.time() - t0:.0f} s", flush=True)
     finally:
         eng.close()
         store.prune()
@@ -169,18 +169,18 @@ def cmd_run(args, store):
         subs = [store.get_subscription(args.sub)] if args.sub else store.list_subscriptions(active_only=True)
         subs = [s for s in subs if s]
         if not subs:
-            print("Çalıştırılacak abonelik yok.")
+            print("No subscriptions to run.")
             return
         for s in subs:
             print(f"\n▶ #{s.id} {s.title()}")
             deals = eng.run_subscription(s, dry_run=args.dry_run, progress=_progress)
             res = getattr(eng, "last_results", [])
             ok = sum(1 for r in res if r.ok)
-            print(f"■ #{s.id}: {ok}/{len(res)} site çalıştı, {sum(len(r.products) for r in res)} ürün okundu, "
-                  f"{len(deals)} yeni eşleşme{' (dry-run, kaydedilmedi)' if args.dry_run else ''}")
+            print(f"■ #{s.id}: {ok}/{len(res)} sites worked, {sum(len(r.products) for r in res)} products read, "
+                  f"{len(deals)} new matches{' (dry-run, not saved)' if args.dry_run else ''}")
             if getattr(eng, "last_baseline", 0):
-                print(f"  ilk tarama: en iyi {len(deals)} ürün gönderildi, kalan {eng.last_baseline} ürün 'görüldü' sayıldı "
-                      f"(bundan sonra sadece yeni ilanlar gelir; ayar: DEALHUNTER_FIRST_RUN_MAX)")
+                print(f"  first scan: sent the best {len(deals)} products, counted the remaining {eng.last_baseline} as 'seen' "
+                      f"(only new listings arrive from now on; setting: DEALHUNTER_FIRST_RUN_MAX)")
     finally:
         eng.close()
 
@@ -213,7 +213,7 @@ def cmd_sites(args, store):
             continue
         print(f"{status} {site.domain:<28} mode={st.get('mode') or '-':<8} n={st.get('last_count') or '-':<4} "
               f"{tpl[:70]}  {('! ' + st['last_error'][:80]) if st.get('last_error') else ''}")
-    print(f"\n{ok}/{len(sites)} site son taramada çalıştı")
+    print(f"\n{ok}/{len(sites)} sites worked in the last scan")
 
 
 def cmd_discover(args, store):
@@ -223,7 +223,7 @@ def cmd_discover(args, store):
         sites = [s for s in eng.sites if s.enabled and (not args.domain or args.domain in s.domain)]
         if not args.force:
             sites = [s for s in sites if not s.search and not store.site_state(s.key).get("search_template")]
-        print(f"{len(sites)} site için arama adresi aranıyor...")
+        print(f"looking for search URLs on {len(sites)} sites...")
 
         def one(site):
             if args.force:
@@ -256,11 +256,11 @@ def cmd_test_site(args, store):
         page, prods = eng.fetch_products(site, url)
         print(f"GET {url} -> {page.status} mode={page.mode} blocked={page.blocked} bytes={len(page.html)} {page.error or ''}")
         sub = Subscription(keyword=args.query)
-        print(f"{len(prods)} ürün bulundu:")
+        print(f"{len(prods)} products found:")
         for p in prods[: args.limit]:
             p.site = site.domain
             v = check(p, sub)
-            print(f"  {'✓' if v.ok else '·'} {p.price!s:>9} zł {('(eski ' + str(p.old_price) + ')') if p.old_price else '':<14} "
+            print(f"  {'✓' if v.ok else '·'} {p.price!s:>9} zł {('(was ' + str(p.old_price) + ')') if p.old_price else '':<14} "
                   f"{p.title[:70]:<70} {p.url[:80]}")
     finally:
         eng.close()
@@ -278,58 +278,58 @@ def cmd_browser_login(args, store):
 def cmd_reset_seen(args, store):
     store.conn.execute("DELETE FROM seen WHERE sub_id=?", (args.id,))
     store.conn.commit()
-    print(f"#{args.id} için gönderilmiş ürün geçmişi temizlendi")
+    print(f"cleared the sent-product history of #{args.id}")
 
 
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(prog="dealhunter", description="Polonya e-ticaret indirim avcısı")
+    ap = argparse.ArgumentParser(prog="dealhunter", description="Polish e-commerce deal hunter")
     ap.add_argument("-v", "--verbose", action="store_true")
     sp = ap.add_subparsers(dest="cmd", required=True)
 
-    sp.add_parser("new", help="interaktif sihirbazla yeni abonelik (bot) oluştur")
-    a = sp.add_parser("add", help="tek komutla abonelik ekle")
+    sp.add_parser("new", help="create a new subscription (bot) with the interactive wizard")
+    a = sp.add_parser("add", help="add a subscription with a single command")
     a.add_argument("keyword")
     a.add_argument("--brands", help="Nike, Adidas")
     a.add_argument("--genders", help="meskie, unisex")
-    a.add_argument("--sizes", help="M, L  veya  43, 44")
+    a.add_argument("--sizes", help="M, L  or  43, 44")
     a.add_argument("--colors", help="czarny, niebieski")
-    a.add_argument("--price", help="200  |  100-300  |  hepsi")
-    a.add_argument("--categories", help="site grupları (opsiyonel): sport, fashion, electronics ...")
+    a.add_argument("--price", help="200  |  100-300  |  all")
+    a.add_argument("--categories", help="site groups (optional): sport, fashion, electronics ...")
     a.add_argument("--name")
-    a.add_argument("--chat-ref", help="Telegram chat/topic id (bot entegrasyonu için)")
-    sp.add_parser("list", help="abonelikleri listele")
+    a.add_argument("--chat-ref", help="Telegram chat/topic id (for the bot integration)")
+    sp.add_parser("list", help="list subscriptions")
     d = sp.add_parser("delete"); d.add_argument("id", type=int)
     p = sp.add_parser("pause"); p.add_argument("id", type=int)
     r = sp.add_parser("resume"); r.add_argument("id", type=int)
-    rs = sp.add_parser("reset-seen", help="aboneliğin 'gönderildi' geçmişini sil"); rs.add_argument("id", type=int)
+    rs = sp.add_parser("reset-seen", help="clear a subscription's 'sent' history"); rs.add_argument("id", type=int)
 
-    run = sp.add_parser("run", help="şimdi tara")
-    run.add_argument("--sub", type=int, help="sadece bu abonelik")
-    run.add_argument("--dry-run", action="store_true", help="gönderme / kaydetme, sadece göster")
-    run.add_argument("--no-browser", action="store_true", help="Chrome kullanma (sadece HTTP)")
+    run = sp.add_parser("run", help="scan now")
+    run.add_argument("--sub", type=int, help="only this subscription")
+    run.add_argument("--dry-run", action="store_true", help="don't send / save, just show")
+    run.add_argument("--no-browser", action="store_true", help="don't use Chrome (HTTP only)")
 
-    ci = sp.add_parser("ci", help="GitHub Actions: abonelik dosyalarını oku, tara, Telegram'a gönder")
-    ci.add_argument("--sub", default="", help="sadece bu chat_ref (örn -100123:42)")
-    ci.add_argument("--dry-run", action="store_true", help="gönderme / kaydetme")
+    ci = sp.add_parser("ci", help="GitHub Actions: read subscription files, scan, send to Telegram")
+    ci.add_argument("--sub", default="", help="only this chat_ref (e.g. -100123:42)")
+    ci.add_argument("--dry-run", action="store_true", help="don't send / save")
     ci.add_argument("--no-browser", action="store_true")
-    sp.add_parser("export-seed", help="bulunan arama adreslerini seed_site_state.json'a yaz")
-    sp.add_parser("export-vocab", help="Telegram sihirbazının sözlüğünü worker/src/vocab.json'a yaz")
+    sp.add_parser("export-seed", help="write discovered search URLs to seed_site_state.json")
+    sp.add_parser("export-vocab", help="write the Telegram wizard vocabulary to worker/src/vocab.json")
 
-    sc = sp.add_parser("schedule", help="sürekli çalış: her gün belirli saatlerde tara")
-    sc.add_argument("--times", help="örn 08:00,14:00,20:00 (varsayılan config.RUN_TIMES)")
-    sc.add_argument("--now", action="store_true", help="başlarken bir kez hemen tara")
+    sc = sp.add_parser("schedule", help="run continuously: scan at set times every day")
+    sc.add_argument("--times", help="e.g. 08:00,14:00,20:00 (default config.RUN_TIMES)")
+    sc.add_argument("--now", action="store_true", help="scan once right away on start")
     sc.add_argument("--quiet", action="store_true")
     sc.add_argument("--no-browser", action="store_true")
 
-    st = sp.add_parser("sites", help="site durum raporu"); st.add_argument("--failed", action="store_true")
-    dc = sp.add_parser("discover", help="sitelerin arama adreslerini önceden bul")
+    st = sp.add_parser("sites", help="site status report"); st.add_argument("--failed", action="store_true")
+    dc = sp.add_parser("discover", help="find the sites' search URLs in advance")
     dc.add_argument("--domain"); dc.add_argument("--force", action="store_true"); dc.add_argument("--no-browser", action="store_true")
-    ts = sp.add_parser("test-site", help="tek siteyi dene")
+    ts = sp.add_parser("test-site", help="try a single site")
     ts.add_argument("domain"); ts.add_argument("query"); ts.add_argument("--limit", type=int, default=25)
     ts.add_argument("--no-browser", action="store_true")
-    bl = sp.add_parser("browser-login", help="CAPTCHA'yı bir kez elle geçmek için görünür Chrome aç"); bl.add_argument("url")
+    bl = sp.add_parser("browser-login", help="open a visible Chrome to pass a CAPTCHA once by hand"); bl.add_argument("url")
 
     args = ap.parse_args(argv)
     _setup_logging(args.verbose)

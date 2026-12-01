@@ -1,8 +1,8 @@
-﻿# Token'ları gizlice sorar ve gereken her yere işler:
-#   - Cloudflare Worker: BOT_TOKEN, GITHUB_TOKEN, WEBHOOK_SECRET (yeniden üretilir)
-#   - GitHub repo secret: TELEGRAM_BOT_TOKEN (taramaların Telegram'a yazabilmesi için)
-#   - Telegram: webhook adresi + komut menüsü
-# Çalıştır:  powershell -ExecutionPolicy Bypass -File worker\setup-tokens.ps1
+﻿# Asks for the tokens without echoing them and stores them wherever they are needed:
+#   - Cloudflare Worker: BOT_TOKEN, GITHUB_TOKEN, WEBHOOK_SECRET (regenerated)
+#   - GitHub repo secret: TELEGRAM_BOT_TOKEN (so the scans can post to Telegram)
+#   - Telegram: webhook URL + command menu
+# Run:  powershell -ExecutionPolicy Bypass -File worker\setup-tokens.ps1
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -18,14 +18,14 @@ function Read-Secret($prompt) {
 
 
 $bot = Read-Secret "Telegram bot token (BotFather)"
-if ($bot -notmatch '^\d+:[\w-]{30,}$') { throw "Bu bir bot token'ına benzemiyor (örn 123456:ABC...)" }
+if ($bot -notmatch '^\d+:[\w-]{30,}$') { throw "This does not look like a bot token (e.g. 123456:ABC...)" }
 $me = Invoke-RestMethod "https://api.telegram.org/bot$bot/getMe"
-Write-Host "  Telegram: @$($me.result.username) doğrulandı"
+Write-Host "  Telegram: @$($me.result.username) verified"
 
 $gh = Read-Secret "GitHub fine-grained token (github_pat_...)"
 $headers = @{ Authorization = "Bearer $gh"; "User-Agent" = "dealhunter-setup"; Accept = "application/vnd.github+json" }
 Invoke-RestMethod "https://api.github.com/repos/$Repo/actions/workflows" -Headers $headers | Out-Null
-Write-Host "  GitHub: token $Repo reposunu görebiliyor"
+Write-Host "  GitHub: token can see the $Repo repo"
 
 $hook = -join ((1..48) | ForEach-Object { '{0:x}' -f (Get-Random -Maximum 16) })
 
@@ -34,18 +34,18 @@ try {
     $json = @{ BOT_TOKEN = $bot; GITHUB_TOKEN = $gh; WEBHOOK_SECRET = $hook } | ConvertTo-Json -Compress
     [IO.File]::WriteAllText($tmp, $json, (New-Object Text.UTF8Encoding $false))
     npx wrangler secret bulk $tmp | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "wrangler secret bulk başarısız" }
+    if ($LASTEXITCODE -ne 0) { throw "wrangler secret bulk failed" }
 } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }
-Write-Host "  Cloudflare: BOT_TOKEN, GITHUB_TOKEN, WEBHOOK_SECRET kaydedildi"
+Write-Host "  Cloudflare: BOT_TOKEN, GITHUB_TOKEN, WEBHOOK_SECRET saved"
 
 gh secret set TELEGRAM_BOT_TOKEN -R $Repo --body $bot
-if ($LASTEXITCODE -ne 0) { throw "gh secret set başarısız" }
-Write-Host "  GitHub: TELEGRAM_BOT_TOKEN kaydedildi"
+if ($LASTEXITCODE -ne 0) { throw "gh secret set failed" }
+Write-Host "  GitHub: TELEGRAM_BOT_TOKEN saved"
 
 $env:BOT_TOKEN = $bot; $env:WEBHOOK_SECRET = $hook; $env:WORKER_URL = $WorkerUrl
 node set-webhook.mjs
-if ($LASTEXITCODE -ne 0) { throw "webhook kurulamadı" }
+if ($LASTEXITCODE -ne 0) { throw "webhook setup failed" }
 Remove-Item Env:BOT_TOKEN, Env:WEBHOOK_SECRET, Env:WORKER_URL
 
 Write-Host ""
-Write-Host "Tamam! Telegram grubunun General konusuna /new yaz." -ForegroundColor Green
+Write-Host "Done! Write /new in the General topic of the Telegram group." -ForegroundColor Green

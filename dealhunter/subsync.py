@@ -5,7 +5,7 @@ subscriptions/<chat>_<thread>.json:
   "id": "-1001234567890:42",            # chat_ref: where the deals are posted
   "title": "Kurtka | The North Face, Columbia | M, L | max 900",
   "answers": {"keyword": "kurtka", "brands": "The North Face, Columbia", "genders": "meskie, unisex",
-              "sizes": "M, L", "colors": "hepsi", "price": "max 900"},
+              "sizes": "M, L", "colors": "all", "price": "max 900"},
   "active": true,
   "created_at": "2026-11-30T10:00:00Z"
 }

@@ -1,6 +1,6 @@
 // Telegram wizard bot (Cloudflare Worker, webhook).
 //
-// In the group's General topic:  /new (or /yeni)  ->  6 questions, one by one  ->  summary + "evet"
+// In the group's General topic:  /new (or /yeni)  ->  6 questions, one by one  ->  summary + "yes"
 //   -> a new forum topic is created ("Kurtka | The North Face, Columbia | M, L | max 900")
 //   -> the filters are committed to GitHub as subscriptions/<chat>_<topic>.json
 //   -> the GitHub Actions scan is started for that topic (later: 3 times a day by schedule)
@@ -68,7 +68,7 @@ export function parsePrice(answer) {
 }
 
 const canonicalProduct = (kw) => VOCAB.products[fold(kw)] || null;
-const show = (v) => (isAll(v) ? "hepsi" : String(v).trim());
+const show = (v) => (isAll(v) ? "all" : String(v).trim());
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -93,29 +93,29 @@ export function topicName(a) {
 
 export function summary(a) {
   return [
-    "📋 <b>Özet</b>",
-    `Ürün: ${esc(a.keyword)}`,
-    `Marka: ${esc(show(a.brands))}`,
-    `Cinsiyet: ${esc(show(a.genders))}`,
-    `Beden: ${esc(show(a.sizes))}`,
-    `Renk: ${esc(show(a.colors))}`,
-    `Fiyat: ${esc(priceLabel(a.price) || "hepsi")}`,
+    "📋 <b>Summary</b>",
+    `Product: ${esc(a.keyword)}`,
+    `Brands: ${esc(show(a.brands))}`,
+    `Gender: ${esc(show(a.genders))}`,
+    `Size: ${esc(show(a.sizes))}`,
+    `Colour: ${esc(show(a.colors))}`,
+    `Price: ${esc(priceLabel(a.price) || "all")}`,
   ].join("\n");
 }
 
 // ------------------------------------------------------------------ wizard (mirror wizard.py)
 export const QUESTIONS = {
-  keyword: "1️⃣ Hangi ürünü arıyorsun? (Örn: kurtka, buty, plecak)",
-  genders: "3️⃣ Cinsiyet/Kategori nedir? (Örn: meskie, damskie, unisex veya hepsi)",
-  sizes: "4️⃣ Beden / Numara nedir? (Örn: M, L veya 43, 44 ya da hepsi)",
-  colors: "5️⃣ Renk nedir? (Örn: czarny, czerwony veya hepsi)",
-  price: "6️⃣ Fiyat aralığı? (Örn: max 200, 100-300 veya hepsi)",
+  keyword: "1️⃣ What product are you looking for? (e.g. kurtka, buty, plecak)",
+  genders: "3️⃣ Gender/category? (e.g. meskie, damskie, unisex or all)",
+  sizes: "4️⃣ Size? (e.g. M, L or 43, 44 or all)",
+  colors: "5️⃣ Colour? (e.g. czarny, czerwony or all)",
+  price: "6️⃣ Price range? (e.g. max 200, 100-300 or all)",
 };
 
 function brandQuestion(keyword) {
-  let q = "2️⃣ Markalar neler? (Virgülle ayırabilirsin, örn: Nike, Adidas, Salomon veya hepsi)";
+  let q = "2️⃣ Which brands? (Separate with commas, e.g. Nike, Adidas, Salomon or all)";
   const sugg = VOCAB.popular_brands[canonicalProduct(keyword)] || [];
-  if (sugg.length) q += "\nPopüler markalar:\n" + sugg.map((b) => `• ${b}`).join("\n");
+  if (sugg.length) q += "\nPopular brands:\n" + sugg.map((b) => `• ${b}`).join("\n");
   return q;
 }
 
@@ -130,32 +130,32 @@ export function wizardStep(state, text) {
   const again = (reply) => ({ state, reply, done: false });
   switch (step) {
     case "keyword":
-      if (!text || isAll(text)) return again("Lütfen bir ürün yaz (örn: kurtka).");
+      if (!text || isAll(text)) return again("Please write a product (e.g. kurtka).");
       a.keyword = text;
       return next(brandQuestion(text));
     case "brands":
-      a.brands = text || "hepsi";
+      a.brands = text || "all";
       return next(QUESTIONS.genders);
     case "genders":
-      if (!parseGenders(text).length && !isAll(text)) return again("Anlayamadım. meskie / damskie / unisex / dzieciece veya hepsi yaz.");
+      if (!parseGenders(text).length && !isAll(text)) return again("I didn't understand. Write meskie / damskie / unisex / dzieciece or all.");
       a.genders = text;
       return next(QUESTIONS.sizes);
     case "sizes":
-      a.sizes = text || "hepsi";
+      a.sizes = text || "all";
       return next(QUESTIONS.colors);
     case "colors":
-      if (!parseColors(text).length && !isAll(text)) return again("Rengi tanıyamadım. Örn: czarny, biały, niebieski, zielony… veya hepsi.");
+      if (!parseColors(text).length && !isAll(text)) return again("I didn't recognise the colour. E.g. czarny, biały, niebieski, zielony… or all.");
       a.colors = text;
       return next(QUESTIONS.price);
     case "price": {
       const [lo, hi] = parsePrice(text);
-      if (lo == null && hi == null && !isAll(text)) return again("Fiyatı anlayamadım. Örn: 200 (en fazla), 100-300 veya hepsi.");
+      if (lo == null && hi == null && !isAll(text)) return again("I didn't understand the price. E.g. 200 (at most), 100-300 or all.");
       a.price = text;
-      return next(summary(a) + "\n\n✅ Onaylıyor musun? (evet / hayır)");
+      return next(summary(a) + "\n\n✅ Confirm? (yes / no)");
     }
     case "confirm":
       if (YES.includes(fold(text))) return { state, reply: "", done: true, confirmed: true };
-      return { state, reply: "❌ İptal edildi. Baştan başlamak için /new yaz.", done: true, confirmed: false };
+      return { state, reply: "❌ Cancelled. Write /new to start over.", done: true, confirmed: false };
   }
   return { state, reply: "", done: true, confirmed: false };
 }
@@ -272,37 +272,37 @@ async function finishWizard(env, msg, answers) {
   }
   await writeSub(env, chatRef, { id: chatRef, title: name, answers, active: true,
     created_at: new Date().toISOString() }, undefined, `bot: new subscription ${name}`);
-  const welcome = `🎯 <b>Filtreleriniz Alındı!</b> (Takip başladı)\n\n${summary(answers)}\n\n` +
-    "🔎 İlk tarama şimdi başlıyor, sonra günde 3 kez taranacak. Yeni ürünler bu kanala gelecek.\n" +
-    "Komutlar: /tara · /durdur · /devam · /filtre · /sil";
+  const welcome = `🎯 <b>Filters saved!</b> (Tracking started)\n\n${summary(answers)}\n\n` +
+    "🔎 The first scan is starting now, then it will be scanned 3 times a day. New products will be posted in this topic.\n" +
+    "Commands: /tara · /durdur · /devam · /filtre · /sil";
   await tg(env, "sendMessage", { chat_id: msg.chat.id, message_thread_id: threadId, text: welcome, parse_mode: "HTML" });
-  if (threadId) await say(env, msg, `✅ Yeni kanal açıldı: <b>${esc(name)}</b>`);
+  if (threadId) await say(env, msg, `✅ New topic opened: <b>${esc(name)}</b>`);
   try {
     await startScan(env, chatRef);
   } catch (e) {
     await tg(env, "sendMessage", { chat_id: msg.chat.id, message_thread_id: threadId,
-      text: `⚠️ İlk tarama başlatılamadı (${esc(e.message).slice(0, 200)}). Planlı taramada çalışacak.`, parse_mode: "HTML" });
+      text: `⚠️ Could not start the first scan (${esc(e.message).slice(0, 200)}). It will run in the scheduled scan.`, parse_mode: "HTML" });
   }
 }
 
 async function topicCommand(env, msg, cmd) {
-  if (!msg.is_topic_message) return say(env, msg, "Bu komutu ilgili ürün kanalının içinde yaz.");
+  if (!msg.is_topic_message) return say(env, msg, "Write this command inside the product's topic.");
   const chatRef = `${msg.chat.id}:${msg.message_thread_id}`;
   const sub = await readSub(env, chatRef);
-  if (!sub) return say(env, msg, "Bu kanala bağlı bir takip yok. Yeni takip için General'da /new yaz.");
-  if (cmd === "filtre") return say(env, msg, summary(sub.data.answers) + (sub.data.active ? "" : "\n\n⏸ Durdurulmuş"));
+  if (!sub) return say(env, msg, "There is no subscription linked to this topic. Write /new in General for a new one.");
+  if (cmd === "filtre") return say(env, msg, summary(sub.data.answers) + (sub.data.active ? "" : "\n\n⏸ Paused"));
   if (cmd === "tara") {
     await startScan(env, chatRef);
-    return say(env, msg, "🔎 Tarama başlatıldı, bulunan yeni ürünler birkaç dakika içinde burada.");
+    return say(env, msg, "🔎 Scan started; any new products found will be here in a few minutes.");
   }
   if (cmd === "durdur" || cmd === "devam") {
     sub.data.active = cmd === "devam";
     await writeSub(env, chatRef, sub.data, sub.sha, `bot: ${cmd} ${chatRef}`);
-    return say(env, msg, cmd === "devam" ? "▶️ Takip devam ediyor." : "⏸ Takip durduruldu. Tekrar başlatmak için /devam.");
+    return say(env, msg, cmd === "devam" ? "▶️ Tracking resumed." : "⏸ Tracking paused. Write /devam to start it again.");
   }
   if (cmd === "sil") {
     await deleteSub(env, chatRef, sub.sha);
-    await say(env, msg, "🗑 Takip silindi.");
+    await say(env, msg, "🗑 Subscription deleted.");
     try { await tg(env, "closeForumTopic", { chat_id: msg.chat.id, message_thread_id: msg.message_thread_id }); } catch (_) {}
   }
 }
@@ -317,16 +317,16 @@ export async function handleUpdate(update, env) {
   if (cmd === "new" || cmd === "yeni" || cmd === "start") {
     const state = { step: 0, answers: {}, thread: msg.message_thread_id || null };
     await env.STATE.put(key, JSON.stringify(state), { expirationTtl: STATE_TTL });
-    return say(env, msg, "🆕 Yeni takip botu oluşturuyoruz.\n\n" + QUESTIONS.keyword);
+    return say(env, msg, "🆕 Let's create a new deal tracker.\n\n" + QUESTIONS.keyword);
   }
   if (cmd === "iptal" || cmd === "cancel") {
     await env.STATE.delete(key);
-    return say(env, msg, "❌ İptal edildi.");
+    return say(env, msg, "❌ Cancelled.");
   }
   if (cmd === "liste" || cmd === "list") {
     const subs = await listSubs(env);
-    if (!subs.length) return say(env, msg, "Henüz takip yok. /new ile oluştur.");
-    return say(env, msg, "📋 <b>Takipler</b>\n" + subs.map((s) => `${s.active ? "▶️" : "⏸"} ${esc(s.title)}`).join("\n"));
+    if (!subs.length) return say(env, msg, "No subscriptions yet. Create one with /new.");
+    return say(env, msg, "📋 <b>Subscriptions</b>\n" + subs.map((s) => `${s.active ? "▶️" : "⏸"} ${esc(s.title)}`).join("\n"));
   }
   if (["tara", "durdur", "devam", "sil", "filtre"].includes(cmd)) return topicCommand(env, msg, cmd);
   if (cmd) return; // unknown command (maybe for another bot)
@@ -346,8 +346,8 @@ export async function handleUpdate(update, env) {
   try {
     await finishWizard(env, msg, r.state.answers);
   } catch (e) {
-    await say(env, msg, `⚠️ Oluşturulamadı: ${esc(e.message).slice(0, 300)}\n` +
-      "Botun grupta yönetici olduğundan ve 'Konuları yönet' izni olduğundan emin ol, sonra /new ile tekrar dene.");
+    await say(env, msg, `⚠️ Could not create it: ${esc(e.message).slice(0, 300)}\n` +
+      "Make sure the bot is an admin in the group with the 'Manage Topics' permission, then try again with /new.");
   }
 }
 

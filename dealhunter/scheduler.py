@@ -28,7 +28,7 @@ def run_forever(job, times: list[str] | None = None, run_now: bool = False):
     while True:
         nxt = next_run(datetime.now(), times)
         log.info("next run at %s", nxt.strftime("%Y-%m-%d %H:%M"))
-        print(f"⏰ Sonraki tarama: {nxt:%Y-%m-%d %H:%M}", flush=True)
+        print(f"⏰ Next scan: {nxt:%Y-%m-%d %H:%M}", flush=True)
         while True:
             left = (nxt - datetime.now()).total_seconds()
             if left <= 0:

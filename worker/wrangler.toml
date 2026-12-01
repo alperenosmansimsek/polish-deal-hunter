@@ -2,9 +2,9 @@ name = "dealhunter-bot"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 
-# npx wrangler kv namespace create STATE   -> çıkan id'yi buraya yapıştır
-# Yedek zamanlayıcı: GitHub'ın kendi cron'u (daily.yml, :23'te) bazen atlıyor. Her slottan
-# ~1,5 saat sonra Worker bakar; o slotta hiç tarama başlamamışsa kendisi başlatır.
+# npx wrangler kv namespace create STATE   -> paste the printed id here
+# Backup cron: GitHub's own cron (daily.yml, at :23) sometimes skips a run. ~1.5 hours after
+# each slot the Worker checks; if no scan started in that slot, it starts one itself.
 [triggers]
 crons = ["0 9,15,21 * * *"]
 
@@ -13,11 +13,11 @@ binding = "STATE"
 id = "94ff56cbc87345a698a0a59256ec82bf"
 
 [vars]
-GITHUB_REPO = "alperenosmansimsek/polish-deal-hunter"   # abonelik dosyalarının yazılacağı repo
+GITHUB_REPO = "alperenosmansimsek/polish-deal-hunter"   # repo the subscription files are written to
 GITHUB_BRANCH = "main"
-ALLOWED_CHAT_IDS = "-1004487651783"                              # örn "-1001234567890": bot sadece bu grupta çalışır (boş = her yerde)
+ALLOWED_CHAT_IDS = "-1004487651783"                              # e.g. "-1001234567890": the bot only works in this group (empty = everywhere)
 
-# Gizli değerler (repoya girmez):
-#   npx wrangler secret put BOT_TOKEN        (BotFather'dan)
+# Secrets (never committed to the repo):
+#   npx wrangler secret put BOT_TOKEN        (from BotFather)
 #   npx wrangler secret put GITHUB_TOKEN     (fine-grained token: bu repo, Contents + Actions = Read and write)
-#   npx wrangler secret put WEBHOOK_SECRET   (rastgele uzun bir metin)
+#   npx wrangler secret put WEBHOOK_SECRET   (a long random string)

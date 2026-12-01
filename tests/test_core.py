@@ -169,7 +169,7 @@ def test_store_dedupe(tmp_path):
 # ------------------------------------------------------------------ wizard
 def test_wizard_flow():
     w = Wizard()
-    assert "Hangi ürünü" in w.start()
+    assert "What product" in w.start()
     for msg in ["kurtka", "The North Face, Helly Hansen, Columbia", "meskie, unisex", "M, L", "czarny", "max 900"]:
         reply, done = w.answer(msg)
         assert not done
@@ -316,7 +316,7 @@ def test_telegram_notifier():
     assert len(out) == 3
     assert [m for m, _ in fake.calls] == ["sendPhoto", "sendMessage"] * 3          # photo failed -> text
     assert fake.calls[1][1]["chat_id"] == "-100123" and fake.calls[1][1]["message_thread_id"] == 77
-    assert "Ürüne git" in fake.calls[1][1]["text"] and deals[0].product.url in fake.calls[1][1]["text"]
+    assert "View product" in fake.calls[1][1]["text"] and deals[0].product.url in fake.calls[1][1]["text"]
     fake = _FakeTg(fatal_after=1)                                                  # topic deleted after 1st
     out = TelegramNotifier("T", client=fake, gap=0).send(sub, deals)
     assert len(out) == 1 and len(fake.calls) == 2                                  # stopped, rest retried later

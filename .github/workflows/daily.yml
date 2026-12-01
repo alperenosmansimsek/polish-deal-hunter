@@ -1,23 +1,23 @@
 name: daily-scan
 
 on:
-  # Günde 3 kere (UTC). Saat başı (:00) bilerek seçilmedi: GitHub o dakikada en yoğun
-  # ve zamanlanmış çalışmaları sessizce düşürebiliyor. Atlanırsa Cloudflare Worker'daki
-  # yedek zamanlayıcı (worker/wrangler.toml [triggers]) taramayı kendisi başlatır.
+  # 3 times a day (UTC). The top of the hour (:00) is avoided on purpose: GitHub is busiest
+  # then and can silently drop scheduled runs. If a run is skipped, the backup cron in the
+  # Cloudflare Worker (worker/wrangler.toml [triggers]) starts the scan itself.
   schedule:
-    - cron: "23 7,13,19 * * *"   # 08:23, 14:23, 20:23 Varşova (kışın); yazın bir saat geç
-  workflow_dispatch:       # Telegram botu yeni kanal açınca / "/tara" yazınca bunu tetikler
+    - cron: "23 7,13,19 * * *"   # 08:23, 14:23, 20:23 Warsaw (winter); one hour later in summer
+  workflow_dispatch:       # triggered by the Telegram bot on a new topic / "/tara"
     inputs:
       sub:
-        description: "Sadece bu takip (chat_id:topic_id). Boş = hepsi"
+        description: "Only this subscription (chat_id:topic_id). Empty = all"
         required: false
         default: ""
 
 permissions:
-  contents: write          # "gönderildi" geçmişini state dalına yazmak için
+  contents: write          # to write the "sent" history to the state branch
 
 concurrency:
-  group: dealhunter-scan   # iki tarama aynı anda çalışıp geçmişi ezmesin
+  group: dealhunter-scan   # two scans must not run at once and overwrite the history
   cancel-in-progress: false
 
 jobs:
@@ -27,14 +27,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Önceki durumu al (gönderilmiş ürünler, bulunan arama adresleri)
+      - name: Load previous state (sent products, discovered search URLs)
         run: |
           mkdir -p data
           if git fetch --quiet --depth=1 origin state; then
             git show FETCH_HEAD:dealhunter.db > data/dealhunter.db
-            echo "durum yüklendi: $(du -h data/dealhunter.db | cut -f1)"
+            echo "state loaded: $(du -h data/dealhunter.db | cut -f1)"
           else
-            echo "ilk çalışma: durum dalı yok"
+            echo "first run: no state branch"
           fi
 
       - uses: actions/setup-python@v5
@@ -42,20 +42,20 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Kurulum
+      - name: Install
         run: |
           pip install -r requirements.txt
           sudo apt-get install -y -qq xvfb > /dev/null
           google-chrome --version
 
-      - name: Tara ve Telegram'a gönder
+      - name: Scan and send to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           PYTHONUTF8: "1"
           SUB: ${{ inputs.sub }}
         run: xvfb-run -a python -m dealhunter ci --sub="$SUB"
 
-      - name: Durumu kaydet
+      - name: Save state
         if: always()
         run: |
           [ -f data/dealhunter.db ] || exit 0
