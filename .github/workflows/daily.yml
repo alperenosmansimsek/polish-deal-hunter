@@ -1,9 +1,11 @@
 name: daily-scan
 
 on:
+  # Günde 3 kere (UTC). Saat başı (:00) bilerek seçilmedi: GitHub o dakikada en yoğun
+  # ve zamanlanmış çalışmaları sessizce düşürebiliyor. Atlanırsa Cloudflare Worker'daki
+  # yedek zamanlayıcı (worker/wrangler.toml [triggers]) taramayı kendisi başlatır.
   schedule:
-    - cron: "0 7 * * *"    # 08:00 Varşova (kışın), 09:00 (yazın)
-    - cron: "0 17 * * *"   # 18:00 Varşova (kışın), 19:00 (yazın)
+    - cron: "23 7,13,19 * * *"   # 08:23, 14:23, 20:23 Varşova (kışın); yazın bir saat geç
   workflow_dispatch:       # Telegram botu yeni kanal açınca / "/tara" yazınca bunu tetikler
     inputs:
       sub:

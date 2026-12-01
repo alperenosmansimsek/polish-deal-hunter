@@ -3,7 +3,7 @@
 // In the group's General topic:  /new (or /yeni)  ->  6 questions, one by one  ->  summary + "evet"
 //   -> a new forum topic is created ("Kurtka | The North Face, Columbia | M, L | max 900")
 //   -> the filters are committed to GitHub as subscriptions/<chat>_<topic>.json
-//   -> the GitHub Actions scan is started for that topic (later: twice a day by schedule)
+//   -> the GitHub Actions scan is started for that topic (later: 3 times a day by schedule)
 // Inside a deal topic:  /tara (scan now)  /durdur  /devam  /sil  /filtre      Anywhere: /liste  /iptal
 //
 // Bindings (wrangler.toml): KV namespace STATE; vars GITHUB_REPO, GITHUB_BRANCH, ALLOWED_CHAT_IDS;
@@ -228,6 +228,26 @@ function startScan(env, chatRef) {
   });
 }
 
+// ------------------------------------------------------------------ backup schedule
+// GitHub's own cron (daily.yml) is best-effort and sometimes skips a slot entirely. The Worker's
+// cron fires ~1.5 h after each GitHub slot; if no scan was started in that window (by schedule,
+// /tara or anything else), it starts a full scan itself.
+export const BACKUP_WINDOW_MS = 100 * 60 * 1000;
+
+export async function backupScan(env, now = Date.now()) {
+  const since = new Date(now - BACKUP_WINDOW_MS).toISOString();
+  const res = await gh(env, `/actions/workflows/${WORKFLOW}/runs?per_page=10`);
+  const runs = (res && res.workflow_runs) || [];
+  const recent = runs.find((r) => r.created_at >= since || r.status === "queued" || r.status === "in_progress");
+  if (recent) {
+    console.log(`backup: skip, run ${recent.id} (${recent.event}, ${recent.status}) at ${recent.created_at}`);
+    return false;
+  }
+  console.log("backup: no scan since " + since + ", starting one");
+  await startScan(env, "");
+  return true;
+}
+
 // ------------------------------------------------------------------ update handling
 const stateKey = (msg) => `wiz:${msg.chat.id}:${msg.from.id}`;
 
@@ -253,7 +273,7 @@ async function finishWizard(env, msg, answers) {
   await writeSub(env, chatRef, { id: chatRef, title: name, answers, active: true,
     created_at: new Date().toISOString() }, undefined, `bot: new subscription ${name}`);
   const welcome = `🎯 <b>Filtreleriniz Alındı!</b> (Takip başladı)\n\n${summary(answers)}\n\n` +
-    "🔎 İlk tarama şimdi başlıyor, sonra günde 2 kez taranacak. Yeni ürünler bu kanala gelecek.\n" +
+    "🔎 İlk tarama şimdi başlıyor, sonra günde 3 kez taranacak. Yeni ürünler bu kanala gelecek.\n" +
     "Komutlar: /tara · /durdur · /devam · /filtre · /sil";
   await tg(env, "sendMessage", { chat_id: msg.chat.id, message_thread_id: threadId, text: welcome, parse_mode: "HTML" });
   if (threadId) await say(env, msg, `✅ Yeni kanal açıldı: <b>${esc(name)}</b>`);
@@ -349,5 +369,8 @@ export default {
       console.error("update failed", e && e.stack ? e.stack : e);
     }
     return new Response("ok"); // always 200, otherwise Telegram retries the same update forever
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(backupScan(env, event.scheduledTime));
   },
 };

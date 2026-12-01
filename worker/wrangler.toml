@@ -3,6 +3,11 @@ main = "src/index.js"
 compatibility_date = "2025-06-01"
 
 # npx wrangler kv namespace create STATE   -> çıkan id'yi buraya yapıştır
+# Yedek zamanlayıcı: GitHub'ın kendi cron'u (daily.yml, :23'te) bazen atlıyor. Her slottan
+# ~1,5 saat sonra Worker bakar; o slotta hiç tarama başlamamışsa kendisi başlatır.
+[triggers]
+crons = ["0 9,15,21 * * *"]
+
 [[kv_namespaces]]
 binding = "STATE"
 id = "94ff56cbc87345a698a0a59256ec82bf"

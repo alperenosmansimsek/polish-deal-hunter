@@ -1,6 +1,40 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { handleUpdate, wizardStep, topicName, parseGenders, parseColors, parsePrice, fold } from "../src/index.js";
+import { handleUpdate, wizardStep, topicName, parseGenders, parseColors, parsePrice, fold, backupScan } from "../src/index.js";
+
+function setupRuns(runs) {
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), method: init.method || "GET", body: init.body ? JSON.parse(init.body) : null });
+    if (String(url).includes("/runs")) return new Response(JSON.stringify({ workflow_runs: runs }), { status: 200 });
+    if (String(url).includes("/dispatches")) return new Response(null, { status: 204 });
+    throw new Error("unexpected " + url);
+  };
+  const env = { GITHUB_TOKEN: "G", GITHUB_REPO: "me/deals", GITHUB_BRANCH: "main" };
+  return { calls, env };
+}
+
+const NOW = Date.parse("2026-12-01T09:00:00Z");
+
+test("backup scan starts a full scan when GitHub skipped the slot", async () => {
+  const { calls, env } = setupRuns([
+    { id: 1, event: "workflow_dispatch", status: "completed", created_at: "2026-12-01T01:34:54Z" },
+  ]);
+  assert.equal(await backupScan(env, NOW), true);
+  const d = calls.find((c) => c.url.endsWith("/actions/workflows/daily.yml/dispatches"));
+  assert.deepEqual(d.body, { ref: "main", inputs: { sub: "" } });
+});
+
+test("backup scan does nothing when a scan already ran or is running", async () => {
+  for (const run of [
+    { id: 2, event: "schedule", status: "completed", created_at: "2026-12-01T07:41:00Z" },
+    { id: 3, event: "workflow_dispatch", status: "in_progress", created_at: "2026-12-01T04:00:00Z" },
+  ]) {
+    const { calls, env } = setupRuns([run]);
+    assert.equal(await backupScan(env, NOW), false);
+    assert.ok(!calls.some((c) => c.url.includes("/dispatches")));
+  }
+});
 
 function setup({ forum = true } = {}) {
   const kv = new Map();

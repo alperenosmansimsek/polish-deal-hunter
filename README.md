@@ -1,8 +1,8 @@
 # Polish Deal Hunter
 
 Polonya'daki ~230 e-ticaret sitesini senin filtrelerine göre (ürün, marka, cinsiyet, beden, renk, fiyat) tarar.
-**Sadece daha önce göndermediği** ürünleri gönderir. Bilgisayarında da çalışır (günde 3 kez, `schedule`), GitHub Actions üzerinde de (günde 2 kez).
-Telegram'dan /new ile yönetilir: bot soruları sorar, her takip için grupta ayrı bir konu açar, GitHub Actions günde 2 kez tarayıp ürünleri o konuya yollar.
+**Sadece daha önce göndermediği** ürünleri gönderir. Bilgisayarında da çalışır (günde 3 kez, `schedule`), GitHub Actions üzerinde de (günde 3 kez).
+Telegram'dan /new ile yönetilir: bot soruları sorar, her takip için grupta ayrı bir konu açar, GitHub Actions günde 3 kez tarayıp ürünleri o konuya yollar.
 
 ## Kurulum
 
@@ -102,13 +102,13 @@ Kullanım şöyle olacak:
 2. Bot soruları sırayla soruyor: ürün → marka → cinsiyet → beden/numara → renk → fiyat → onay.
 3. "evet" deyince grupta **yeni bir konu (kanal)** açılıyor, örneğin `Kurtka | The North Face, Columbia | M, L | 900 PLN`, ve oraya "🎯 Filtreleriniz Alındı!" yazılıyor.
 4. Filtreler GitHub reposuna `subscriptions/*.json` olarak kaydediliyor ve ilk tarama hemen başlıyor.
-5. GitHub Actions bundan sonra her gün 08:00 ve 18:00'de bütün siteleri tarıyor. Yeni bulunan ürünler linkleriyle o konuya geliyor. Aynı ürün bir daha gelmiyor.
+5. GitHub Actions bundan sonra her gün 08:23, 14:23 ve 20:23'te (Varşova, kış saati) bütün siteleri tarıyor. GitHub bir seferi atlarsa Worker ~1,5 saat sonra taramayı kendisi başlatıyor. Yeni bulunan ürünler linkleriyle o konuya geliyor. Aynı ürün bir daha gelmiyor.
 
 ```
 Telegram ──/new, cevaplar──▶ Cloudflare Worker (sohbet botu, 7/24)
                                  │ konu açar, subscriptions/*.json yazar, taramayı tetikler
                                  ▼
-                             GitHub repo ──▶ GitHub Actions (günde 2 kez + anlık)
+                             GitHub repo ──▶ GitHub Actions (günde 3 kez + anlık)
                                                  │ siteleri tarar
 Telegram konusu ◀──── ürün mesajları ────────────┘
 ```
