@@ -27,7 +27,9 @@ $headers = @{ Authorization = "Bearer $gh"; "User-Agent" = "dealhunter-setup"; A
 Invoke-RestMethod "https://api.github.com/repos/$Repo/actions/workflows" -Headers $headers | Out-Null
 Write-Host "  GitHub: token can see the $Repo repo"
 
-$hook = -join ((1..48) | ForEach-Object { '{0:x}' -f (Get-Random -Maximum 16) })
+$hookBytes = New-Object byte[] 24
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($hookBytes)   # cryptographically secure
+$hook = -join ($hookBytes | ForEach-Object { '{0:x2}' -f $_ })
 
 $tmp = Join-Path $env:TEMP "dealhunter-secrets-$PID.json"
 try {

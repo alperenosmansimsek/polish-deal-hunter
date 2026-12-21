@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { handleUpdate, wizardStep, topicName, parseGenders, parseColors, parsePrice, fold, backupScan } from "../src/index.js";
+import { handleUpdate, wizardStep, topicName, parseGenders, parseColors, parsePrice, fold, backupScan, secretOk } from "../src/index.js";
+import worker from "../src/index.js";
 
 function setupRuns(runs) {
   const calls = [];
@@ -161,4 +162,15 @@ test("parsers mirror the python ones", () => {
   assert.deepEqual(parsePrice("en az 150"), [150, null]);
   assert.equal(topicName({ keyword: "kurtka", brands: "The North Face", sizes: "hepsi", price: "250" }), "Kurtka | The North Face | 250 PLN");
   assert.equal(wizardStep({ step: 0, answers: {} }, "hepsi").reply, "Please write a product (e.g. kurtka).");
+});
+
+test("webhook rejects missing, short or wrong secrets (fail closed)", async () => {
+  assert.equal(secretOk(undefined, "x"), false);
+  assert.equal(secretOk("short", "short"), false);
+  assert.equal(secretOk("a-long-enough-secret-123", "a-long-enough-secret-12"), false);
+  assert.equal(secretOk("a-long-enough-secret-123", null), false);
+  assert.equal(secretOk("a-long-enough-secret-123", "a-long-enough-secret-123"), true);
+  const req = (h) => new Request("https://w/", { method: "POST", headers: h, body: "{}" });
+  assert.equal((await worker.fetch(req({}), {})).status, 403);
+  assert.equal((await worker.fetch(req({ "X-Telegram-Bot-Api-Secret-Token": "nope" }), { WEBHOOK_SECRET: "a-long-enough-secret-123" })).status, 403);
 });

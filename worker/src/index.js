@@ -351,12 +351,24 @@ export async function handleUpdate(update, env) {
   }
 }
 
+// Constant-time comparison of the Telegram webhook secret.
+export function secretOk(expected, got) {
+  if (!expected || expected.length < 16 || typeof got !== "string") return false; // fail closed if not configured
+  const a = new TextEncoder().encode(expected), b = new TextEncoder().encode(got);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ (b[i % (b.length || 1)] || 0);
+  return diff === 0;
+}
+
 export default {
   async fetch(request, env) {
-    if (request.method !== "POST") return new Response("dealhunter bot is running");
-    if (env.WEBHOOK_SECRET && request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) {
+    if (request.method !== "POST") return new Response("ok");
+    // Without a valid secret nobody may drive the bot (it can write to the repo and start workflows).
+    if (!secretOk(env.WEBHOOK_SECRET, request.headers.get("X-Telegram-Bot-Api-Secret-Token"))) {
       return new Response("forbidden", { status: 403 });
     }
+    const len = Number(request.headers.get("content-length") || 0);
+    if (len > 64 * 1024) return new Response("too large", { status: 413 });
     let update;
     try {
       update = await request.json();

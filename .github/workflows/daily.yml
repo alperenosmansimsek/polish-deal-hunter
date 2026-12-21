@@ -13,8 +13,10 @@ on:
         required: false
         default: ""
 
-permissions:
-  contents: write          # to write the "sent" history to the state branch
+# Security: no job gets write access by default. The scan job (which runs a browser on
+# untrusted web pages and holds the Telegram token) can only read the repo. Only the small
+# save-state job can push, and it only pushes the encrypted state file.
+permissions: {}
 
 concurrency:
   group: dealhunter-scan   # two scans must not run at once and overwrite the history
@@ -24,20 +26,32 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Load previous state (sent products, discovered search URLs)
+        env:
+          STATE_KEY: ${{ secrets.STATE_KEY }}
         run: |
           mkdir -p data
+          [ -n "$STATE_KEY" ] || { echo "::error::STATE_KEY secret is missing"; exit 1; }
           if git fetch --quiet --depth=1 origin state; then
-            git show FETCH_HEAD:dealhunter.db > data/dealhunter.db
-            echo "state loaded: $(du -h data/dealhunter.db | cut -f1)"
+            if git cat-file -e FETCH_HEAD:dealhunter.db.enc 2>/dev/null; then
+              git show FETCH_HEAD:dealhunter.db.enc | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+                -pass env:STATE_KEY -out data/dealhunter.db
+            elif git cat-file -e FETCH_HEAD:dealhunter.db 2>/dev/null; then
+              git show FETCH_HEAD:dealhunter.db > data/dealhunter.db   # one-time migration from the old unencrypted file
+            fi
+            [ -f data/dealhunter.db ] && echo "state loaded: $(du -h data/dealhunter.db | cut -f1)"
           else
             echo "first run: no state branch"
           fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
           cache: pip
@@ -55,23 +69,59 @@ jobs:
           SUB: ${{ inputs.sub }}
         run: xvfb-run -a python -m dealhunter ci --sub="$SUB"
 
-      - name: Save state
+      - name: Encrypt state
         if: always()
+        env:
+          STATE_KEY: ${{ secrets.STATE_KEY }}
         run: |
           [ -f data/dealhunter.db ] || exit 0
-          cd "$RUNNER_TEMP" && rm -rf st && mkdir st && cd st
-          git init -q && cp "$GITHUB_WORKSPACE/data/dealhunter.db" .
-          git add dealhunter.db
-          git -c user.name=dealhunter -c user.email=dealhunter@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:state
+          mkdir -p out
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STATE_KEY \
+            -in data/dealhunter.db -out out/dealhunter.db.enc
+
+      - name: Hand the encrypted state to the save job
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: state-${{ github.run_id }}
+          path: out/dealhunter.db.enc
+          retention-days: 1
+          if-no-files-found: ignore
 
       - name: Log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: logs-${{ github.run_id }}
-          path: |
-            data/logs/
-            data/outbox/
-          retention-days: 7
+          path: data/logs/
+          retention-days: 3
           if-no-files-found: ignore
+
+  save-state:
+    needs: scan
+    if: always() && needs.scan.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        id: dl
+        continue-on-error: true
+        with:
+          name: state-${{ github.run_id }}
+          path: st
+
+      - name: Push encrypted state to the state branch
+        if: steps.dl.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd st
+          [ -f dealhunter.db.enc ] || exit 0
+          # Only ever push a file that is really encrypted (openssl header "Salted__").
+          [ "$(head -c 8 dealhunter.db.enc)" = "Salted__" ] || { echo "::error::state is not encrypted"; exit 1; }
+          git init -q && git add dealhunter.db.enc
+          git -c user.name=dealhunter -c user.email=dealhunter@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:state
